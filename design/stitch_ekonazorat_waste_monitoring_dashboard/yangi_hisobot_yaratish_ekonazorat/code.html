@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+
+<html lang="uz"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>EkoNazorat - Yangi hisobot</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-bright": "#f9f9ff",
+                        "surface-container": "#e7eeff",
+                        "on-primary-container": "#abffbf",
+                        "error-container": "#ffdad6",
+                        "secondary-container": "#fea619",
+                        "surface-dim": "#cfdaf2",
+                        "on-tertiary": "#ffffff",
+                        "on-error": "#ffffff",
+                        "on-surface": "#111c2d",
+                        "on-error-container": "#93000a",
+                        "tertiary": "#a9000f",
+                        "surface-container-high": "#dee8ff",
+                        "on-primary-fixed": "#00210d",
+                        "on-secondary-fixed": "#2a1700",
+                        "tertiary-fixed-dim": "#ffb4ab",
+                        "surface": "#f9f9ff",
+                        "on-background": "#111c2d",
+                        "on-tertiary-fixed": "#410002",
+                        "surface-tint": "#016d38",
+                        "outline-variant": "#becabd",
+                        "on-tertiary-fixed-variant": "#93000b",
+                        "inverse-primary": "#80d998",
+                        "secondary-fixed-dim": "#ffb95f",
+                        "primary-fixed": "#9bf6b2",
+                        "inverse-on-surface": "#ecf1ff",
+                        "primary-fixed-dim": "#80d998",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-low": "#f0f3ff",
+                        "tertiary-container": "#d11c20",
+                        "primary-container": "#1b7a43",
+                        "background": "#f9f9ff",
+                        "surface-container-highest": "#d8e3fb",
+                        "secondary-fixed": "#ffddb8",
+                        "on-secondary-fixed-variant": "#653e00",
+                        "error": "#ba1a1a",
+                        "on-tertiary-container": "#ffe7e4",
+                        "outline": "#6f7a6f",
+                        "primary": "#006030",
+                        "inverse-surface": "#263143",
+                        "surface-variant": "#d8e3fb",
+                        "on-surface-variant": "#3f4940",
+                        "tertiary-fixed": "#ffdad6",
+                        "on-secondary": "#ffffff",
+                        "secondary": "#855300",
+                        "on-secondary-container": "#684000",
+                        "on-primary-fixed-variant": "#005228",
+                        "on-primary": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-md": "16px",
+                        "sidebar-width": "280px",
+                        "margin-desktop": "32px",
+                        "gutter": "24px",
+                        "margin-mobile": "16px",
+                        "stack-lg": "24px",
+                        "container-max": "1440px",
+                        "stack-sm": "8px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "label-md": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "label-sm": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "display-lg": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "headline-lg": ["28px", {"lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "label-sm": ["11px", {"lineHeight": "14px", "fontWeight": "500"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #becabd; border-radius: 10px; }
+        .a4-preview { width: 210mm; min-height: 297mm; padding: 20mm; margin: 40px auto; }
+        @media (max-width: 1200px) { .a4-preview { width: 95%; min-height: auto; zoom: 0.8; } }
+    </style>
+</head>
+<body class="bg-background text-on-surface overflow-hidden h-screen flex">
+<!-- Side Navigation Shell -->
+<aside class="fixed left-0 top-0 h-full w-sidebar-width bg-surface dark:bg-inverse-surface flex flex-col py-stack-lg border-r border-outline-variant shadow-sm z-50">
+<div class="px-6 mb-8 flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-white" style="font-variation-settings: 'FILL' 1;">eco</span>
+</div>
+<div>
+<h1 class="font-headline-md text-headline-md font-bold text-primary dark:text-on-primary-fixed">EkoNazorat</h1>
+<p class="text-[10px] text-on-surface-variant leading-tight">Ekologiya va atrof-muhitni muhofaza qilish</p>
+</div>
+</div>
+<nav class="flex-1 px-4 space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-primary transition-colors hover:bg-surface-container-high rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="map">map</span>
+<span class="font-label-md text-label-md">Xarita</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-primary transition-colors hover:bg-surface-container-high rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="chat_bubble">chat_bubble</span>
+<span class="font-label-md text-label-md">Murojaatlar</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-primary transition-colors hover:bg-surface-container-high rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="local_shipping">local_shipping</span>
+<span class="font-label-md text-label-md">Transport</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-primary transition-colors hover:bg-surface-container-high rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="location_city">location_city</span>
+<span class="font-label-md text-label-md">Mahallalar</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 bg-primary-container text-on-primary-container rounded-lg font-semibold transition-transform active:scale-95" href="#">
+<span class="material-symbols-outlined" data-icon="bar_chart">bar_chart</span>
+<span class="font-label-md text-label-md">Hisobotlar</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-primary transition-colors hover:bg-surface-container-high rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-label-md text-label-md">Sozlamalar</span>
+</a>
+</nav>
+<div class="px-6 mt-auto border-t border-outline-variant pt-6 flex items-center gap-3">
+<img class="w-10 h-10 object-contain" data-alt="Official state emblem of Uzbekistan, circular golden wheat and cotton wreath surrounding a legendary bird 'Humo' in front of a rising sun over mountains and rivers, clean graphic vector style for government dashboard." src="https://www.gstatic.com/labs-code/stitch/stitch-placeholder-300x300.svg"/>
+<div class="overflow-hidden">
+<p class="font-label-md text-label-md truncate">Admin Foydalanuvchi</p>
+<p class="text-[10px] text-on-surface-variant">Toshkent boshqarmasi</p>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 ml-sidebar-width flex flex-col h-screen">
+<!-- Top Navigation -->
+<header class="h-16 flex justify-between items-center px-margin-desktop bg-surface-bright border-b border-outline-variant">
+<div class="flex items-center gap-4">
+<button class="p-2 rounded-full hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-on-surface-variant">arrow_back</span>
+</button>
+<h2 class="font-headline-md text-headline-md text-on-surface">Yangi hisobot</h2>
+<div class="h-6 w-px bg-outline-variant mx-2"></div>
+<nav class="flex gap-4">
+<span class="text-on-surface-variant font-medium text-body-md">Hisobotlar</span>
+<span class="text-outline text-body-md">/</span>
+<span class="text-primary font-bold text-body-md border-b-2 border-primary">Konstruktor</span>
+</nav>
+</div>
+<div class="flex items-center gap-3">
+<button class="p-2 rounded-full hover:bg-surface-container relative">
+<span class="material-symbols-outlined text-on-surface-variant">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<button class="flex items-center gap-2 p-1.5 pr-3 rounded-full bg-surface-container hover:bg-surface-container-high transition-colors">
+<img class="w-8 h-8 rounded-full border border-outline-variant" data-alt="Portrait of a professional government official, clean lighting, white background, corporate photography style with a professional blue suit." src="https://www.gstatic.com/labs-code/stitch/stitch-placeholder-300x300.svg"/>
+<span class="font-label-md text-label-md">A. Karimov</span>
+<span class="material-symbols-outlined text-sm">expand_more</span>
+</button>
+</div>
+</header>
+<!-- Builder Workspace -->
+<div class="flex-1 overflow-hidden flex relative pb-20">
+<!-- Left Config Panel -->
+<section class="w-[480px] bg-white h-full overflow-y-auto custom-scrollbar border-r border-outline-variant p-6 space-y-8">
+<!-- 1. Hisobot turi -->
+<div>
+<h3 class="font-headline-md text-on-surface mb-4">Hisobot turi</h3>
+<div class="grid grid-cols-1 gap-3">
+<label class="relative flex items-center p-4 border-2 border-primary bg-primary/5 rounded-xl cursor-pointer group transition-all">
+<input checked="" class="hidden" name="report_type" type="radio"/>
+<div class="w-12 h-12 rounded-lg bg-primary-container text-on-primary-container flex items-center justify-center mr-4">
+<span class="material-symbols-outlined" data-icon="analytics" style="font-variation-settings: 'FILL' 1;">analytics</span>
+</div>
+<div class="flex-1">
+<p class="font-bold text-on-surface">Operatsion hisobot</p>
+<p class="text-xs text-on-surface-variant">Kundalik va haftalik ko'rsatkichlar</p>
+</div>
+<span class="material-symbols-outlined text-primary">check_circle</span>
+</label>
+<label class="relative flex items-center p-4 border border-outline-variant hover:border-primary/50 rounded-xl cursor-pointer group transition-all">
+<input class="hidden" name="report_type" type="radio"/>
+<div class="w-12 h-12 rounded-lg bg-surface-container text-on-surface-variant flex items-center justify-center mr-4 group-hover:bg-primary-container/20 group-hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="local_shipping">local_shipping</span>
+</div>
+<div class="flex-1">
+<p class="font-medium text-on-surface">Transport hisoboti</p>
+<p class="text-xs text-on-surface-variant">Logistika va yo'nalishlar tahlili</p>
+</div>
+</label>
+<label class="relative flex items-center p-4 border border-outline-variant hover:border-primary/50 rounded-xl cursor-pointer group transition-all">
+<input class="hidden" name="report_type" type="radio"/>
+<div class="w-12 h-12 rounded-lg bg-surface-container text-on-surface-variant flex items-center justify-center mr-4 group-hover:bg-primary-container/20 group-hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="gas_meter">gas_meter</span>
+</div>
+<div class="flex-1">
+<p class="font-medium text-on-surface">Yoqilg'i tahlili</p>
+<p class="text-xs text-on-surface-variant">Sarajatlar va iqtisodiy samaradorlik</p>
+</div>
+</label>
+</div>
+</div>
+<!-- 2. Davr -->
+<div>
+<h3 class="font-headline-md text-on-surface mb-4">Davr</h3>
+<div class="flex flex-wrap gap-2 mb-4">
+<button class="px-4 py-2 rounded-full border border-primary bg-primary-container text-on-primary-container text-xs font-bold transition-all">Bu hafta</button>
+<button class="px-4 py-2 rounded-full border border-outline-variant text-on-surface-variant text-xs font-medium hover:bg-surface-container transition-all">O'tgan hafta</button>
+<button class="px-4 py-2 rounded-full border border-outline-variant text-on-surface-variant text-xs font-medium hover:bg-surface-container transition-all">Bu oy</button>
+<button class="px-4 py-2 rounded-full border border-outline-variant text-on-surface-variant text-xs font-medium hover:bg-surface-container transition-all">Chorak</button>
+</div>
+<div class="relative">
+<span class="absolute left-4 top-1/2 -translate-y-1/2 material-symbols-outlined text-outline text-lg">calendar_today</span>
+<input class="w-full h-12 pl-12 pr-4 bg-surface-container-low border border-outline-variant rounded-xl text-body-md focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all" type="text" value="01.10.2023 - 07.10.2023"/>
+</div>
+</div>
+<!-- 3. Hudud -->
+<div>
+<h3 class="font-headline-md text-on-surface mb-4">Hudud</h3>
+<div class="mb-4">
+<select class="w-full h-12 px-4 bg-surface-container-low border border-outline-variant rounded-xl text-body-md focus:border-primary outline-none appearance-none cursor-pointer">
+<option>Guliston tumani</option>
+<option>Sirdaryo tumani</option>
+<option>Yunusobod tumani</option>
+</select>
+</div>
+<div class="p-4 bg-surface-container-low rounded-xl border border-outline-variant max-h-48 overflow-y-auto custom-scrollbar space-y-3">
+<label class="flex items-center gap-3 cursor-pointer">
+<input checked="" class="w-5 h-5 rounded border-outline text-primary focus:ring-primary" type="checkbox"/>
+<span class="text-body-md font-bold">Barchasi</span>
+</label>
+<div class="h-px bg-outline-variant"></div>
+<label class="flex items-center gap-3 cursor-pointer">
+<input checked="" class="w-5 h-5 rounded border-outline text-primary focus:ring-primary" type="checkbox"/>
+<span class="text-body-md text-on-surface">Bahor MFY</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer">
+<input checked="" class="w-5 h-5 rounded border-outline text-primary focus:ring-primary" type="checkbox"/>
+<span class="text-body-md text-on-surface">Navro'z MFY</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer">
+<input class="w-5 h-5 rounded border-outline text-primary focus:ring-primary" type="checkbox"/>
+<span class="text-body-md text-on-surface">Istiqlol MFY</span>
+</label>
+</div>
+</div>
+<!-- 4. Bo'limlar -->
+<div>
+<h3 class="font-headline-md text-on-surface mb-4">Bo'limlar</h3>
+<div class="space-y-2">
+<div class="flex items-center gap-3 p-3 bg-white border border-outline-variant rounded-lg group hover:shadow-sm transition-all cursor-move">
+<span class="material-symbols-outlined text-outline text-lg">drag_indicator</span>
+<input checked="" class="w-4 h-4 rounded border-outline text-primary" type="checkbox"/>
+<span class="flex-1 text-body-md">KPI xulosasi</span>
+</div>
+<div class="flex items-center gap-3 p-3 bg-white border border-outline-variant rounded-lg group hover:shadow-sm transition-all cursor-move">
+<span class="material-symbols-outlined text-outline text-lg">drag_indicator</span>
+<input checked="" class="w-4 h-4 rounded border-outline text-primary" type="checkbox"/>
+<span class="flex-1 text-body-md">Murojaatlar jadvali</span>
+</div>
+<div class="flex items-center gap-3 p-3 bg-white border border-outline-variant rounded-lg group hover:shadow-sm transition-all cursor-move">
+<span class="material-symbols-outlined text-outline text-lg">drag_indicator</span>
+<input checked="" class="w-4 h-4 rounded border-outline text-primary" type="checkbox"/>
+<span class="flex-1 text-body-md">Grafiklar</span>
+</div>
+<div class="flex items-center gap-3 p-3 bg-white border border-outline-variant rounded-lg group hover:shadow-sm transition-all cursor-move border-dashed opacity-70">
+<span class="material-symbols-outlined text-outline text-lg">drag_indicator</span>
+<input class="w-4 h-4 rounded border-outline text-primary" type="checkbox"/>
+<span class="flex-1 text-body-md">AI tavsiyalar</span>
+</div>
+</div>
+</div>
+<!-- 5. Avtomatlashtirish -->
+<div class="pb-8">
+<h3 class="font-headline-md text-on-surface mb-4">Avtomatlashtirish</h3>
+<div class="space-y-4">
+<div class="flex justify-between items-center p-4 bg-primary-container/10 rounded-xl">
+<div>
+<p class="font-medium text-on-surface">Muntazam yuborish</p>
+<p class="text-xs text-on-surface-variant">Hisobotni reja asosida yetkazish</p>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-outline rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+<div>
+<label class="text-label-sm uppercase tracking-wider text-outline mb-2 block">Davriylik</label>
+<select class="w-full h-12 px-4 bg-surface-container-low border border-outline-variant rounded-xl text-body-md focus:border-primary outline-none">
+<option>Har hafta dushanba, 09:00</option>
+<option>Har oyning 1-kunida</option>
+</select>
+</div>
+<div>
+<label class="text-label-sm uppercase tracking-wider text-outline mb-2 block">Qabul qiluvchilar (Telegram)</label>
+<div class="flex flex-wrap gap-2 p-2 min-h-[48px] bg-surface-container-low border border-outline-variant rounded-xl items-center">
+<span class="px-3 py-1 bg-primary text-white text-xs rounded-full flex items-center gap-2">
+                                    @akarimov_eco
+                                    <button class="material-symbols-outlined text-xs">close</button>
+</span>
+<span class="px-3 py-1 bg-primary text-white text-xs rounded-full flex items-center gap-2">
+                                    @sirdaryo_eco_bot
+                                    <button class="material-symbols-outlined text-xs">close</button>
+</span>
+<input class="flex-1 bg-transparent border-none focus:ring-0 text-xs min-w-[80px]" placeholder="Qo'shish..." type="text"/>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Right Preview Panel -->
+<section class="flex-1 bg-surface-dim h-full overflow-y-auto custom-scrollbar p-10 flex flex-col items-center">
+<div class="flex items-center gap-4 mb-6 w-full max-w-[210mm] justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-on-surface-variant">visibility</span>
+<span class="text-label-md font-bold uppercase tracking-widest text-on-surface-variant">Hisobot ko'rinishi</span>
+</div>
+<div class="flex items-center gap-2 bg-white px-3 py-1.5 rounded-lg shadow-sm">
+<button class="material-symbols-outlined text-sm hover:text-primary">zoom_out</button>
+<span class="text-xs font-bold text-on-surface">100%</span>
+<button class="material-symbols-outlined text-sm hover:text-primary">zoom_in</button>
+</div>
+</div>
+<div class="a4-preview bg-white shadow-2xl relative flex flex-col">
+<!-- Report Header -->
+<div class="flex justify-between items-start border-b-2 border-primary pb-6 mb-10">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 bg-primary rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-2xl">eco</span>
+</div>
+<div>
+<p class="text-lg font-black text-primary leading-none">EkoNazorat</p>
+<p class="text-[8px] text-outline leading-tight mt-1">DAVLAT EKOLOGIYA MONITORINGI TIZIMI</p>
+</div>
+</div>
+<img class="h-16 w-16 object-contain" data-alt="Official high-resolution vector emblem of Uzbekistan in gold and blue, featuring the bird Humo and rising sun, intended for a formal government document header, white background." src="https://www.gstatic.com/labs-code/stitch/stitch-placeholder-300x300.svg"/>
+</div>
+<!-- Report Body -->
+<div class="flex-1">
+<h1 class="text-2xl font-bold text-on-surface mb-2 uppercase tracking-tight">Haftalik operatsion hisobot</h1>
+<p class="text-sm text-outline mb-8">Davr: 01.10.2023 - 07.10.2023 | Hudud: Guliston tumani</p>
+<div class="mb-10">
+<h4 class="text-xs font-bold uppercase text-primary mb-3 border-l-4 border-primary pl-3">Asosiy ko'rsatkichlar (KPI)</h4>
+<div class="grid grid-cols-3 gap-4">
+<div class="bg-surface-container-low p-4 rounded-lg">
+<p class="text-[10px] text-outline uppercase font-bold">Murojaatlar</p>
+<p class="text-2xl font-black text-primary">124</p>
+<p class="text-[10px] text-green-600 flex items-center gap-1 mt-1">
+<span class="material-symbols-outlined text-[12px]">trending_up</span> +12% o'sish
+                                    </p>
+</div>
+<div class="bg-surface-container-low p-4 rounded-lg">
+<p class="text-[10px] text-outline uppercase font-bold">Bajarildi</p>
+<p class="text-2xl font-black text-primary">108</p>
+<div class="w-full bg-outline-variant h-1 rounded-full mt-3 overflow-hidden">
+<div class="bg-primary h-full w-[87%]"></div>
+</div>
+</div>
+<div class="bg-surface-container-low p-4 rounded-lg">
+<p class="text-[10px] text-outline uppercase font-bold">Yoqilg'i tejaldi</p>
+<p class="text-2xl font-black text-primary">450 L</p>
+<p class="text-[10px] text-green-600 flex items-center gap-1 mt-1">
+<span class="material-symbols-outlined text-[12px]">eco</span> Yanada samarali
+                                    </p>
+</div>
+</div>
+</div>
+<div class="mb-10">
+<h4 class="text-xs font-bold uppercase text-primary mb-3 border-l-4 border-primary pl-3">Chiqindilarni tashish dinamikasi (Tonnalarda)</h4>
+<div class="h-48 flex items-end justify-between gap-4 px-4 pt-10 relative">
+<!-- Chart Grid Lines -->
+<div class="absolute inset-0 flex flex-col justify-between pointer-events-none pb-4 pt-10">
+<div class="border-t border-outline-variant w-full h-px"></div>
+<div class="border-t border-outline-variant w-full h-px"></div>
+<div class="border-t border-outline-variant w-full h-px"></div>
+<div class="border-b border-on-surface w-full h-px"></div>
+</div>
+<div class="flex-1 bg-primary/20 h-[40%] rounded-t-sm relative group">
+<div class="absolute -top-6 left-1/2 -translate-x-1/2 text-[10px] font-bold">12t</div>
+<div class="absolute -bottom-6 left-1/2 -translate-x-1/2 text-[8px] uppercase">Dush</div>
+</div>
+<div class="flex-1 bg-primary/40 h-[65%] rounded-t-sm relative group">
+<div class="absolute -top-6 left-1/2 -translate-x-1/2 text-[10px] font-bold">18t</div>
+<div class="absolute -bottom-6 left-1/2 -translate-x-1/2 text-[8px] uppercase">Sesh</div>
+</div>
+<div class="flex-1 bg-primary/60 h-[50%] rounded-t-sm relative group">
+<div class="absolute -top-6 left-1/2 -translate-x-1/2 text-[10px] font-bold">14t</div>
+<div class="absolute -bottom-6 left-1/2 -translate-x-1/2 text-[8px] uppercase">Chor</div>
+</div>
+<div class="flex-1 bg-primary h-[85%] rounded-t-sm relative group">
+<div class="absolute -top-6 left-1/2 -translate-x-1/2 text-[10px] font-bold">24t</div>
+<div class="absolute -bottom-6 left-1/2 -translate-x-1/2 text-[8px] uppercase">Pay</div>
+</div>
+<div class="flex-1 bg-primary/70 h-[70%] rounded-t-sm relative group">
+<div class="absolute -top-6 left-1/2 -translate-x-1/2 text-[10px] font-bold">20t</div>
+<div class="absolute -bottom-6 left-1/2 -translate-x-1/2 text-[8px] uppercase">Jum</div>
+</div>
+</div>
+</div>
+<div>
+<h4 class="text-xs font-bold uppercase text-primary mb-3 border-l-4 border-primary pl-3">Mahallalar kesimida tahlil</h4>
+<table class="w-full text-left text-xs">
+<thead class="bg-surface-container uppercase text-[10px] text-outline">
+<tr>
+<th class="p-3">Mahalla nomi</th>
+<th class="p-3">To'plandi</th>
+<th class="p-3">Samaradorlik</th>
+<th class="p-3">Holat</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<tr>
+<td class="p-3 font-bold">Bahor MFY</td>
+<td class="p-3">4.2 t</td>
+<td class="p-3">98%</td>
+<td class="p-3"><span class="px-2 py-0.5 bg-green-100 text-green-700 rounded text-[9px] font-bold uppercase">Yuqori</span></td>
+</tr>
+<tr>
+<td class="p-3 font-bold">Navro'z MFY</td>
+<td class="p-3">3.8 t</td>
+<td class="p-3">82%</td>
+<td class="p-3"><span class="px-2 py-0.5 bg-yellow-100 text-yellow-700 rounded text-[9px] font-bold uppercase">O'rta</span></td>
+</tr>
+<tr>
+<td class="p-3 font-bold">Istiqlol MFY</td>
+<td class="p-3">5.1 t</td>
+<td class="p-3">91%</td>
+<td class="p-3"><span class="px-2 py-0.5 bg-green-100 text-green-700 rounded text-[9px] font-bold uppercase">Yuqori</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Report Footer -->
+<div class="pt-6 border-t border-outline-variant flex justify-between items-center text-[10px] text-outline font-medium">
+<p>© 2023 EkoNazorat. Ekologik xavfsizlik va nazorat axborot tizimi.</p>
+<p>Bet 1 / 6</p>
+</div>
+</div>
+<!-- Padding for scroll -->
+<div class="h-10"></div>
+</section>
+</div>
+<!-- Sticky Action Bar -->
+<footer class="fixed bottom-0 right-0 w-[calc(100%-280px)] h-20 bg-white border-t border-outline-variant px-margin-desktop flex items-center justify-between shadow-[0_-4px_10px_rgba(0,0,0,0.05)] z-40">
+<div class="flex items-center gap-6">
+<button class="text-on-surface-variant font-bold text-body-md hover:text-primary flex items-center gap-2 transition-colors">
+<span class="material-symbols-outlined">save</span>
+                    Shablonni saqlash
+                </button>
+</div>
+<div class="flex items-center gap-3">
+<button class="h-11 px-6 rounded-xl border border-primary text-primary font-bold text-body-md flex items-center gap-2 hover:bg-primary/5 transition-all">
+<span class="material-symbols-outlined text-lg">description</span>
+                    Excel yuklab olish
+                </button>
+<button class="h-11 px-8 rounded-xl bg-primary text-white font-bold text-body-md flex items-center gap-2 hover:shadow-lg transition-all active:scale-95">
+<span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' 1;">picture_as_pdf</span>
+                    PDF yaratish
+                </button>
+</div>
+</footer>
+</main>
+<script>
+        // Micro-interactions
+        document.querySelectorAll('input[name="report_type"]').forEach(radio => {
+            radio.addEventListener('change', function() {
+                // Remove active classes from all
+                document.querySelectorAll('input[name="report_type"]').forEach(r => {
+                    const label = r.closest('label');
+                    label.classList.remove('border-primary', 'bg-primary/5');
+                    label.classList.add('border-outline-variant');
+                    const iconWrap = label.querySelector('.w-12');
+                    iconWrap.classList.remove('bg-primary-container', 'text-on-primary-container');
+                    iconWrap.classList.add('bg-surface-container', 'text-on-surface-variant');
+                    const statusIcon = label.querySelector('.material-symbols-outlined:last-child');
+                    if(statusIcon) statusIcon.style.display = 'none';
+                    label.querySelector('p').classList.replace('font-bold', 'font-medium');
+                });
+
+                // Add to active
+                if(this.checked) {
+                    const label = this.closest('label');
+                    label.classList.add('border-primary', 'bg-primary/5');
+                    label.classList.remove('border-outline-variant');
+                    const iconWrap = label.querySelector('.w-12');
+                    iconWrap.classList.add('bg-primary-container', 'text-on-primary-container');
+                    iconWrap.classList.remove('bg-surface-container', 'text-on-surface-variant');
+                    label.querySelector('p').classList.replace('font-medium', 'font-bold');
+                    
+                    // Add check icon if missing
+                    let statusIcon = label.querySelector('.material-symbols-outlined:last-child');
+                    if(!statusIcon || statusIcon.textContent !== 'check_circle') {
+                        statusIcon = document.createElement('span');
+                        statusIcon.className = 'material-symbols-outlined text-primary';
+                        statusIcon.textContent = 'check_circle';
+                        label.appendChild(statusIcon);
+                    } else {
+                        statusIcon.style.display = 'block';
+                    }
+                }
+            });
+        });
+
+        // Simple Drag and Drop simulation UI
+        document.querySelectorAll('.cursor-move').forEach(item => {
+            item.addEventListener('mousedown', () => {
+                item.classList.add('scale-95', 'shadow-lg', 'bg-primary-container/10');
+            });
+            window.addEventListener('mouseup', () => {
+                item.classList.remove('scale-95', 'shadow-lg', 'bg-primary-container/10');
+            });
+        });
+    </script>
+</body></html>

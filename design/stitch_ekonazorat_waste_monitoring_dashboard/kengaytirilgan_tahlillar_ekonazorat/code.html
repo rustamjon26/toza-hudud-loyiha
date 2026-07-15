@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+
+<html class="light" lang="uz"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>EkoNazorat | Tahlillar - Analitika Paneli</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind Config Verbatim -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary-fixed": "#ffdad6",
+                    "on-primary-fixed-variant": "#005228",
+                    "primary-fixed": "#9bf6b2",
+                    "outline-variant": "#becabd",
+                    "on-primary": "#ffffff",
+                    "on-error": "#ffffff",
+                    "surface-container-highest": "#d8e3fb",
+                    "on-tertiary-fixed-variant": "#93000b",
+                    "error": "#ba1a1a",
+                    "tertiary": "#a9000f",
+                    "on-primary-fixed": "#00210d",
+                    "surface-variant": "#d8e3fb",
+                    "secondary": "#855300",
+                    "surface-dim": "#cfdaf2",
+                    "surface-container": "#e7eeff",
+                    "tertiary-fixed-dim": "#ffb4ab",
+                    "inverse-on-surface": "#ecf1ff",
+                    "on-tertiary-fixed": "#410002",
+                    "on-surface": "#111c2d",
+                    "surface-bright": "#f9f9ff",
+                    "on-secondary-fixed-variant": "#653e00",
+                    "background": "#f9f9ff",
+                    "primary": "#006030",
+                    "secondary-fixed-dim": "#ffb95f",
+                    "surface-container-low": "#f0f3ff",
+                    "on-tertiary": "#ffffff",
+                    "outline": "#6f7a6f",
+                    "inverse-surface": "#263143",
+                    "surface": "#f9f9ff",
+                    "error-container": "#ffdad6",
+                    "on-secondary-fixed": "#2a1700",
+                    "secondary-container": "#fea619",
+                    "inverse-primary": "#80d998",
+                    "secondary-fixed": "#ffddb8",
+                    "tertiary-container": "#d11c20",
+                    "on-background": "#111c2d",
+                    "on-secondary-container": "#684000",
+                    "surface-tint": "#016d38",
+                    "on-surface-variant": "#3f4940",
+                    "on-error-container": "#93000a",
+                    "primary-fixed-dim": "#80d998",
+                    "on-secondary": "#ffffff",
+                    "surface-container-high": "#dee8ff",
+                    "on-tertiary-container": "#ffe7e4",
+                    "surface-container-lowest": "#ffffff",
+                    "on-primary-container": "#abffbf",
+                    "primary-container": "#1b7a43"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "container-max": "1440px",
+                    "stack-lg": "24px",
+                    "margin-mobile": "16px",
+                    "sidebar-width": "280px",
+                    "margin-desktop": "32px",
+                    "stack-md": "16px",
+                    "stack-sm": "8px",
+                    "gutter": "24px"
+            },
+            "fontFamily": {
+                    "headline-md": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "headline-lg-mobile": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "display-lg": ["Inter"],
+                    "label-md": ["Inter"],
+                    "body-md": ["Inter"],
+                    "body-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "label-sm": ["11px", {"lineHeight": "14px", "fontWeight": "500"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "headline-lg": ["28px", {"lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "display-lg": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; background-color: #f9f9ff; color: #111c2d; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .chart-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(450px, 1fr)); gap: 24px; }
+        .heatmap-cell { aspect-ratio: 1; border-radius: 4px; transition: opacity 0.2s; cursor: pointer; }
+        .heatmap-cell:hover { opacity: 0.7; }
+        .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #becabd; border-radius: 10px; }
+        @media (max-width: 768px) { .chart-grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body class="overflow-x-hidden">
+<!-- SideNavBar Shell -->
+<aside class="fixed left-0 top-0 h-full w-[280px] bg-surface shadow-sm flex flex-col h-full py-stack-lg px-stack-md z-50 hidden md:flex">
+<div class="mb-10 px-4">
+<h1 class="text-headline-md font-headline-md font-bold text-primary">EkoNazorat</h1>
+<p class="text-label-md font-label-md text-on-surface-variant">Monitoring Tizimi</p>
+</div>
+<nav class="flex-1 space-y-2">
+<a class="flex items-center gap-stack-md text-on-surface-variant px-4 py-3 hover:bg-surface-container-high transition-colors rounded-lg" href="#">
+<span class="material-symbols-outlined">map</span>
+<span class="font-body-md text-body-md">Xarita</span>
+</a>
+<a class="flex items-center gap-stack-md text-on-surface-variant px-4 py-3 hover:bg-surface-container-high transition-colors rounded-lg" href="#">
+<span class="material-symbols-outlined">description</span>
+<span class="font-body-md text-body-md">Murojaatlar</span>
+</a>
+<a class="flex items-center gap-stack-md text-on-surface-variant px-4 py-3 hover:bg-surface-container-high transition-colors rounded-lg" href="#">
+<span class="material-symbols-outlined">directions_car</span>
+<span class="font-body-md text-body-md">Transport</span>
+</a>
+<a class="flex items-center gap-stack-md text-on-surface-variant px-4 py-3 hover:bg-surface-container-high transition-colors rounded-lg" href="#">
+<span class="material-symbols-outlined">location_city</span>
+<span class="font-body-md text-body-md">Mahallalar</span>
+</a>
+<a class="flex items-center gap-stack-md bg-primary-container text-on-primary-container rounded-lg px-4 py-3 active:scale-95 transition-all" href="#">
+<span class="material-symbols-outlined">assessment</span>
+<span class="font-body-md text-body-md">Hisobotlar</span>
+</a>
+<a class="flex items-center gap-stack-md text-on-surface-variant px-4 py-3 hover:bg-surface-container-high transition-colors rounded-lg" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-body-md text-body-md">Sozlamalar</span>
+</a>
+</nav>
+<div class="mt-auto px-4 py-4 bg-surface-container rounded-xl flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary flex items-center justify-center text-white font-bold">A</div>
+<div>
+<p class="text-body-md font-bold leading-tight">Admin User</p>
+<p class="text-label-sm text-on-surface-variant">Dispetcher</p>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="md:ml-[280px] min-h-screen">
+<!-- TopNavBar -->
+<header class="flex justify-between items-center h-16 w-full px-8 bg-surface-container-lowest border-b border-outline-variant sticky top-0 z-40">
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-2">
+<span class="text-primary font-bold text-headline-md">EkoNazorat</span>
+<span class="h-4 w-[1px] bg-outline-variant"></span>
+<span class="text-on-surface-variant text-body-md flex items-center gap-1">
+<span class="material-symbols-outlined text-[18px]">location_on</span> Toshkent shahar
+                    </span>
+<span class="material-symbols-outlined text-[16px] text-outline">chevron_right</span>
+<span class="text-on-surface text-body-md font-semibold">Yunusobod tumani</span>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-high rounded-full transition-colors relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full border border-white"></span>
+</button>
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-high rounded-full transition-colors">
+<span class="material-symbols-outlined">account_circle</span>
+</button>
+</div>
+</header>
+<!-- Sub-header / Toolbar -->
+<div class="bg-surface border-b border-outline-variant px-8 py-3 flex flex-wrap items-center justify-between gap-4 sticky top-16 z-30 shadow-sm">
+<div class="flex items-center bg-surface-container-low p-1 rounded-lg">
+<button class="px-4 py-1.5 text-body-md font-medium text-on-surface-variant hover:text-primary transition-colors">Haftalik</button>
+<button class="px-4 py-1.5 text-body-md font-medium bg-white shadow-sm rounded-md text-primary">Oylik</button>
+<button class="px-4 py-1.5 text-body-md font-medium text-on-surface-variant hover:text-primary transition-colors">Yillik</button>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2 px-3 py-1.5 border border-outline-variant rounded-lg bg-white cursor-pointer hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined text-[20px] text-on-surface-variant">calendar_today</span>
+<span class="text-body-md font-medium">1 Yanvar - 31 Yanvar</span>
+</div>
+<label class="flex items-center gap-2 cursor-pointer">
+<div class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox" value=""/>
+<div class="w-9 h-5 bg-outline-variant peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-primary"></div>
+</div>
+<span class="text-body-md text-on-surface-variant">O'tgan davr bilan solishtirish</span>
+</label>
+<div class="h-6 w-[1px] bg-outline-variant"></div>
+<div class="flex items-center gap-2">
+<button class="flex items-center gap-2 px-4 py-1.5 bg-surface-container-high text-on-surface-variant rounded-lg hover:bg-outline-variant transition-colors text-body-md font-medium">
+<span class="material-symbols-outlined text-[18px]">download</span> PDF
+                    </button>
+<button class="flex items-center gap-2 px-4 py-1.5 bg-surface-container-high text-on-surface-variant rounded-lg hover:bg-outline-variant transition-colors text-body-md font-medium">
+<span class="material-symbols-outlined text-[18px]">table_view</span> Excel
+                    </button>
+</div>
+</div>
+</div>
+<div class="p-8 space-y-stack-lg">
+<!-- KPI Strip -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+<!-- KPI Chip 1 -->
+<div class="bg-white p-4 rounded-xl border border-outline-variant shadow-sm hover:shadow-md transition-shadow">
+<div class="flex justify-between items-start mb-2">
+<span class="text-label-md text-on-surface-variant uppercase tracking-wider">Murojaatlar</span>
+<span class="flex items-center text-primary text-[11px] font-bold">+12%</span>
+</div>
+<div class="flex items-end justify-between">
+<h3 class="text-headline-md font-headline-md">1,284</h3>
+<div class="w-16 h-8 flex items-end gap-0.5">
+<div class="flex-1 bg-primary/20 h-[30%] rounded-t-sm"></div>
+<div class="flex-1 bg-primary/20 h-[45%] rounded-t-sm"></div>
+<div class="flex-1 bg-primary/20 h-[35%] rounded-t-sm"></div>
+<div class="flex-1 bg-primary/20 h-[60%] rounded-t-sm"></div>
+<div class="flex-1 bg-primary h-[85%] rounded-t-sm"></div>
+</div>
+</div>
+</div>
+<!-- KPI Chip 2 -->
+<div class="bg-white p-4 rounded-xl border border-outline-variant shadow-sm hover:shadow-md transition-shadow">
+<div class="flex justify-between items-start mb-2">
+<span class="text-label-md text-on-surface-variant uppercase tracking-wider">Bajarildi</span>
+<span class="flex items-center text-primary text-[11px] font-bold">+5%</span>
+</div>
+<div class="flex items-end justify-between">
+<h3 class="text-headline-md font-headline-md">1,102</h3>
+<div class="w-16 h-8 flex items-end gap-0.5">
+<div class="flex-1 bg-primary/20 h-[50%] rounded-t-sm"></div>
+<div class="flex-1 bg-primary/20 h-[40%] rounded-t-sm"></div>
+<div class="flex-1 bg-primary/20 h-[70%] rounded-t-sm"></div>
+<div class="flex-1 bg-primary/20 h-[80%] rounded-t-sm"></div>
+<div class="flex-1 bg-primary h-[90%] rounded-t-sm"></div>
+</div>
+</div>
+</div>
+<!-- KPI Chip 3 -->
+<div class="bg-white p-4 rounded-xl border border-outline-variant shadow-sm hover:shadow-md transition-shadow">
+<div class="flex justify-between items-start mb-2">
+<span class="text-label-md text-on-surface-variant uppercase tracking-wider">O'rtacha vaqt</span>
+<span class="flex items-center text-tertiary text-[11px] font-bold">-2m</span>
+</div>
+<div class="flex items-end justify-between">
+<h3 class="text-headline-md font-headline-md">4.2 <span class="text-body-md font-normal">soat</span></h3>
+<div class="w-16 h-8 flex items-end gap-0.5">
+<div class="flex-1 bg-tertiary/20 h-[80%] rounded-t-sm"></div>
+<div class="flex-1 bg-tertiary/20 h-[70%] rounded-t-sm"></div>
+<div class="flex-1 bg-tertiary/20 h-[60%] rounded-t-sm"></div>
+<div class="flex-1 bg-tertiary/20 h-[50%] rounded-t-sm"></div>
+<div class="flex-1 bg-tertiary h-[40%] rounded-t-sm"></div>
+</div>
+</div>
+</div>
+<!-- KPI Chip 4 -->
+<div class="bg-white p-4 rounded-xl border border-outline-variant shadow-sm hover:shadow-md transition-shadow">
+<div class="flex justify-between items-start mb-2">
+<span class="text-label-md text-on-surface-variant uppercase tracking-wider">Transport</span>
+<span class="flex items-center text-primary text-[11px] font-bold">24 onlayn</span>
+</div>
+<div class="flex items-end justify-between">
+<h3 class="text-headline-md font-headline-md">92%</h3>
+<div class="w-16 h-8 flex items-end gap-0.5">
+<div class="flex-1 bg-secondary/20 h-[40%] rounded-t-sm"></div>
+<div class="flex-1 bg-secondary/20 h-[50%] rounded-t-sm"></div>
+<div class="flex-1 bg-secondary/20 h-[55%] rounded-t-sm"></div>
+<div class="flex-1 bg-secondary/20 h-[85%] rounded-t-sm"></div>
+<div class="flex-1 bg-secondary h-[95%] rounded-t-sm"></div>
+</div>
+</div>
+</div>
+<!-- KPI Chip 5 -->
+<div class="bg-white p-4 rounded-xl border border-outline-variant shadow-sm hover:shadow-md transition-shadow">
+<div class="flex justify-between items-start mb-2">
+<span class="text-label-md text-on-surface-variant uppercase tracking-wider">Faol mahallalar</span>
+<span class="flex items-center text-primary text-[11px] font-bold">Max</span>
+</div>
+<div class="flex items-end justify-between">
+<h3 class="text-headline-md font-headline-md">48</h3>
+<div class="w-16 h-8 flex items-end gap-0.5">
+<div class="flex-1 bg-primary/20 h-[20%] rounded-t-sm"></div>
+<div class="flex-1 bg-primary/20 h-[40%] rounded-t-sm"></div>
+<div class="flex-1 bg-primary/20 h-[30%] rounded-t-sm"></div>
+<div class="flex-1 bg-primary/20 h-[60%] rounded-t-sm"></div>
+<div class="flex-1 bg-primary h-[80%] rounded-t-sm"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Main Dashboard Grid -->
+<div class="chart-grid">
+<!-- 1. Murojaatlar dinamikasi -->
+<div class="bg-white p-6 rounded-2xl border border-outline-variant shadow-sm">
+<div class="flex justify-between items-center mb-6">
+<h3 class="text-headline-md font-headline-md">Murojaatlar dinamikasi</h3>
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-1.5">
+<span class="w-3 h-3 rounded-full bg-primary"></span>
+<span class="text-label-md text-on-surface-variant">Yangi</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="w-3 h-1 border-b-2 border-dashed border-primary"></span>
+<span class="text-label-md text-on-surface-variant">Yopilgan</span>
+</div>
+</div>
+</div>
+<div class="relative h-[240px] w-full bg-surface-container-low rounded-lg overflow-hidden p-4">
+<!-- Pseudo-Chart Visualization -->
+<div class="absolute inset-0 flex items-end px-4 pb-4">
+<svg class="w-full h-full overflow-visible" preserveaspectratio="none" viewbox="0 0 100 100">
+<!-- Area fill -->
+<path d="M0,100 L0,60 Q20,30 40,50 T80,20 T100,40 L100,100 Z" fill="url(#grad1)" fill-opacity="0.2"></path>
+<!-- Comparison dash line -->
+<path d="M0,80 Q20,70 40,75 T80,65 T100,70" fill="none" stroke="#becabd" stroke-dasharray="4" stroke-width="1.5"></path>
+<!-- Closed dash line -->
+<path d="M0,65 Q20,40 40,55 T80,30 T100,45" fill="none" stroke="#1B7A43" stroke-dasharray="4" stroke-width="2"></path>
+<!-- Incoming solid line -->
+<path d="M0,60 Q20,30 40,50 T80,20 T100,40" fill="none" stroke="#1B7A43" stroke-width="3"></path>
+<defs>
+<lineargradient id="grad1" x1="0%" x2="0%" y1="0%" y2="100%">
+<stop offset="0%" style="stop-color:#1B7A43;stop-opacity:1"></stop>
+<stop offset="100%" style="stop-color:#1B7A43;stop-opacity:0"></stop>
+</lineargradient>
+</defs>
+</svg>
+</div>
+<!-- Axis -->
+<div class="absolute bottom-4 left-4 right-4 flex justify-between text-[10px] text-on-surface-variant uppercase font-bold">
+<span>1 Yan</span><span>8 Yan</span><span>15 Yan</span><span>22 Yan</span><span>31 Yan</span>
+</div>
+</div>
+</div>
+<!-- 2. Mahallalar bo'yicha murojaatlar -->
+<div class="bg-white p-6 rounded-2xl border border-outline-variant shadow-sm">
+<h3 class="text-headline-md font-headline-md mb-6">Mahallalar bo'yicha murojaatlar</h3>
+<div class="space-y-4">
+<div class="space-y-1.5">
+<div class="flex justify-between text-body-md font-medium">
+<span>Istiqlol</span><span>243</span>
+</div>
+<div class="w-full bg-surface-container-high h-2 rounded-full overflow-hidden">
+<div class="bg-primary h-full rounded-full" style="width: 85%"></div>
+</div>
+</div>
+<div class="space-y-1.5">
+<div class="flex justify-between text-body-md font-medium">
+<span>Yunusobod-7</span><span>198</span>
+</div>
+<div class="w-full bg-surface-container-high h-2 rounded-full overflow-hidden">
+<div class="bg-primary h-full rounded-full" style="width: 70%"></div>
+</div>
+</div>
+<div class="space-y-1.5">
+<div class="flex justify-between text-body-md font-medium">
+<span>Bog'ishamol</span><span>165</span>
+</div>
+<div class="w-full bg-surface-container-high h-2 rounded-full overflow-hidden">
+<div class="bg-primary h-full rounded-full" style="width: 58%"></div>
+</div>
+</div>
+<div class="space-y-1.5">
+<div class="flex justify-between text-body-md font-medium">
+<span>Minor</span><span>142</span>
+</div>
+<div class="w-full bg-surface-container-high h-2 rounded-full overflow-hidden">
+<div class="bg-primary h-full rounded-full" style="width: 50%"></div>
+</div>
+</div>
+<div class="space-y-1.5">
+<div class="flex justify-between text-body-md font-medium">
+<span>Sobir Rahimov</span><span>98</span>
+</div>
+<div class="w-full bg-surface-container-high h-2 rounded-full overflow-hidden">
+<div class="bg-primary h-full rounded-full" style="width: 35%"></div>
+</div>
+</div>
+</div>
+<button class="w-full mt-6 text-center text-primary font-bold text-body-md py-2 border border-primary/20 rounded-lg hover:bg-primary-container/10 transition-colors">Barcha mahallalarni ko'rish</button>
+</div>
+<!-- 3. Heatmap Kun/soat faolligi -->
+<div class="bg-white p-6 rounded-2xl border border-outline-variant shadow-sm">
+<h3 class="text-headline-md font-headline-md mb-6">Kun/soat faolligi</h3>
+<div class="flex gap-2">
+<div class="flex flex-col justify-between py-2 pr-1 text-[10px] text-on-surface-variant font-bold uppercase">
+<span>Du</span><span>Se</span><span>Ch</span><span>Pa</span><span>Ju</span><span>Sha</span><span>Yak</span>
+</div>
+<div class="flex-1 grid grid-cols-24 gap-1">
+<!-- JS will ideally populate this, but we'll place visual blocks -->
+<div class="grid grid-cols-12 grid-rows-7 gap-1 w-full h-[180px]">
+<!-- Row 1 -->
+<div class="heatmap-cell bg-primary/10"></div><div class="heatmap-cell bg-primary/20"></div><div class="heatmap-cell bg-primary/5"></div><div class="heatmap-cell bg-primary/40"></div><div class="heatmap-cell bg-primary/60"></div><div class="heatmap-cell bg-primary/90"></div><div class="heatmap-cell bg-primary/80"></div><div class="heatmap-cell bg-primary/50"></div><div class="heatmap-cell bg-primary/30"></div><div class="heatmap-cell bg-primary/20"></div><div class="heatmap-cell bg-primary/10"></div><div class="heatmap-cell bg-primary/5"></div>
+<!-- Row 2 -->
+<div class="heatmap-cell bg-primary/20"></div><div class="heatmap-cell bg-primary/30"></div><div class="heatmap-cell bg-primary/10"></div><div class="heatmap-cell bg-primary/50"></div><div class="heatmap-cell bg-primary/70"></div><div class="heatmap-cell bg-primary/100"></div><div class="heatmap-cell bg-primary/90"></div><div class="heatmap-cell bg-primary/60"></div><div class="heatmap-cell bg-primary/40"></div><div class="heatmap-cell bg-primary/30"></div><div class="heatmap-cell bg-primary/20"></div><div class="heatmap-cell bg-primary/10"></div>
+<!-- Row 3 -->
+<div class="heatmap-cell bg-primary/10"></div><div class="heatmap-cell bg-primary/20"></div><div class="heatmap-cell bg-primary/5"></div><div class="heatmap-cell bg-primary/30"></div><div class="heatmap-cell bg-primary/50"></div><div class="heatmap-cell bg-primary/80"></div><div class="heatmap-cell bg-primary/70"></div><div class="heatmap-cell bg-primary/40"></div><div class="heatmap-cell bg-primary/30"></div><div class="heatmap-cell bg-primary/20"></div><div class="heatmap-cell bg-primary/10"></div><div class="heatmap-cell bg-primary/5"></div>
+<!-- Row 4 -->
+<div class="heatmap-cell bg-primary/20"></div><div class="heatmap-cell bg-primary/30"></div><div class="heatmap-cell bg-primary/20"></div><div class="heatmap-cell bg-primary/60"></div><div class="heatmap-cell bg-primary/80"></div><div class="heatmap-cell bg-primary/90"></div><div class="heatmap-cell bg-primary/100"></div><div class="heatmap-cell bg-primary/70"></div><div class="heatmap-cell bg-primary/50"></div><div class="heatmap-cell bg-primary/40"></div><div class="heatmap-cell bg-primary/30"></div><div class="heatmap-cell bg-primary/20"></div>
+<!-- Row 5 -->
+<div class="heatmap-cell bg-primary/30"></div><div class="heatmap-cell bg-primary/40"></div><div class="heatmap-cell bg-primary/30"></div><div class="heatmap-cell bg-primary/70"></div><div class="heatmap-cell bg-primary/90"></div><div class="heatmap-cell bg-primary/100"></div><div class="heatmap-cell bg-primary/90"></div><div class="heatmap-cell bg-primary/80"></div><div class="heatmap-cell bg-primary/60"></div><div class="heatmap-cell bg-primary/50"></div><div class="heatmap-cell bg-primary/40"></div><div class="heatmap-cell bg-primary/30"></div>
+<!-- Row 6 -->
+<div class="heatmap-cell bg-primary/10"></div><div class="heatmap-cell bg-primary/10"></div><div class="heatmap-cell bg-primary/5"></div><div class="heatmap-cell bg-primary/20"></div><div class="heatmap-cell bg-primary/40"></div><div class="heatmap-cell bg-primary/50"></div><div class="heatmap-cell bg-primary/40"></div><div class="heatmap-cell bg-primary/30"></div><div class="heatmap-cell bg-primary/20"></div><div class="heatmap-cell bg-primary/10"></div><div class="heatmap-cell bg-primary/10"></div><div class="heatmap-cell bg-primary/5"></div>
+<!-- Row 7 -->
+<div class="heatmap-cell bg-primary/5"></div><div class="heatmap-cell bg-primary/10"></div><div class="heatmap-cell bg-primary/5"></div><div class="heatmap-cell bg-primary/10"></div><div class="heatmap-cell bg-primary/20"></div><div class="heatmap-cell bg-primary/30"></div><div class="heatmap-cell bg-primary/20"></div><div class="heatmap-cell bg-primary/20"></div><div class="heatmap-cell bg-primary/10"></div><div class="heatmap-cell bg-primary/10"></div><div class="heatmap-cell bg-primary/5"></div><div class="heatmap-cell bg-primary/5"></div>
+</div>
+</div>
+</div>
+<div class="mt-4 flex justify-between text-[10px] text-on-surface-variant font-bold px-10">
+<span>00:00</span><span>06:00</span><span>12:00</span><span>18:00</span><span>23:59</span>
+</div>
+</div>
+<!-- 4. Donut Chart Chiqindi turlari -->
+<div class="bg-white p-6 rounded-2xl border border-outline-variant shadow-sm flex flex-col">
+<h3 class="text-headline-md font-headline-md mb-6">Chiqindi turlari (AI)</h3>
+<div class="flex-1 flex items-center gap-8">
+<div class="relative w-40 h-40">
+<svg class="w-full h-full transform -rotate-90" viewbox="0 0 100 100">
+<circle class="text-surface-container-high" cx="50" cy="50" fill="transparent" r="40" stroke="currentColor" stroke-width="12"></circle>
+<circle class="text-primary" cx="50" cy="50" fill="transparent" r="40" stroke="currentColor" stroke-dasharray="251.2" stroke-dashoffset="62.8" stroke-linecap="round" stroke-width="12"></circle>
+<circle class="text-secondary" cx="50" cy="50" fill="transparent" r="40" stroke="currentColor" stroke-dasharray="251.2" stroke-dashoffset="188.4" stroke-linecap="round" stroke-width="12"></circle>
+<circle class="text-tertiary" cx="50" cy="50" fill="transparent" r="40" stroke="currentColor" stroke-dasharray="251.2" stroke-dashoffset="220" stroke-linecap="round" stroke-width="12"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="text-headline-md font-bold">100%</span>
+<span class="text-[10px] text-on-surface-variant uppercase font-bold">Jami</span>
+</div>
+</div>
+<div class="space-y-3 flex-1">
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-sm bg-primary"></span>
+<span class="text-body-md flex-1">Maishiy</span>
+<span class="text-body-md font-bold">75%</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-sm bg-secondary"></span>
+<span class="text-body-md flex-1">Qurilish</span>
+<span class="text-body-md font-bold">15%</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-sm bg-tertiary"></span>
+<span class="text-body-md flex-1">Yashil</span>
+<span class="text-body-md font-bold">8%</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-sm bg-outline-variant"></span>
+<span class="text-body-md flex-1">Boshqa</span>
+<span class="text-body-md font-bold">2%</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Full-width Section Transport samaradorligi -->
+<section class="bg-white rounded-2xl border border-outline-variant shadow-sm overflow-hidden">
+<div class="px-6 py-5 border-b border-outline-variant flex justify-between items-center">
+<h3 class="text-headline-md font-headline-md">Transport samaradorligi</h3>
+<button class="text-primary font-bold text-body-md flex items-center gap-1 hover:underline">
+                        Batafsil hisobot <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low text-on-surface-variant text-[11px] uppercase tracking-wider font-bold">
+<th class="px-6 py-4">Transport ID</th>
+<th class="px-6 py-4">Masofa (km)</th>
+<th class="px-6 py-4">To'xtashlar</th>
+<th class="px-6 py-4">Yoqilg'i (hisob)</th>
+<th class="px-6 py-4">Yoqilg'i (fakt)</th>
+<th class="px-6 py-4">Farq (%)</th>
+<th class="px-6 py-4">Samaradorlik</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="px-6 py-4 text-body-md font-bold">70 | A 777 AA</td>
+<td class="px-6 py-4 text-body-md">142.5</td>
+<td class="px-6 py-4 text-body-md">28</td>
+<td class="px-6 py-4 text-body-md">42.7 L</td>
+<td class="px-6 py-4 text-body-md">43.1 L</td>
+<td class="px-6 py-4 text-body-md text-primary font-bold">+0.9%</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<div class="flex-1 bg-outline-variant h-1.5 rounded-full min-w-[60px]">
+<div class="bg-primary h-full rounded-full" style="width: 94%"></div>
+</div>
+<span class="text-label-md font-bold">94</span>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="px-6 py-4 text-body-md font-bold">70 | B 123 BB</td>
+<td class="px-6 py-4 text-body-md">128.0</td>
+<td class="px-6 py-4 text-body-md">32</td>
+<td class="px-6 py-4 text-body-md">38.4 L</td>
+<td class="px-6 py-4 text-body-md">45.2 L</td>
+<td class="px-6 py-4 text-body-md text-tertiary font-bold">+17.7%</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<div class="flex-1 bg-outline-variant h-1.5 rounded-full min-w-[60px]">
+<div class="bg-tertiary h-full rounded-full" style="width: 62%"></div>
+</div>
+<span class="text-label-md font-bold">62</span>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="px-6 py-4 text-body-md font-bold">70 | C 456 CC</td>
+<td class="px-6 py-4 text-body-md">156.2</td>
+<td class="px-6 py-4 text-body-md">24</td>
+<td class="px-6 py-4 text-body-md">46.8 L</td>
+<td class="px-6 py-4 text-body-md">47.5 L</td>
+<td class="px-6 py-4 text-body-md text-primary font-bold">+1.5%</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<div class="flex-1 bg-outline-variant h-1.5 rounded-full min-w-[60px]">
+<div class="bg-primary h-full rounded-full" style="width: 88%"></div>
+</div>
+<span class="text-label-md font-bold">88</span>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<!-- AI Insights Panel -->
+<div class="space-y-4 pb-12">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1">auto_awesome</span>
+<h3 class="text-headline-md font-headline-md">AI Bashoratlari va Tavsiyalar</h3>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="bg-primary-container/20 border border-primary/20 p-5 rounded-2xl relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-3 opacity-10 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-primary text-[64px]">location_on</span>
+</div>
+<div class="relative z-10">
+<p class="text-body-md font-medium text-on-surface mb-4">Navoiy ko'chasiga qo'shimcha kontayner tavsiya etiladi — 14 takroriy murojaat.</p>
+<a class="inline-flex items-center gap-1 text-primary font-bold text-body-md" href="#">
+                                Batafsil <span class="material-symbols-outlined text-[18px]">chevron_right</span>
+</a>
+</div>
+</div>
+<div class="bg-secondary-container/20 border border-secondary/20 p-5 rounded-2xl relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-3 opacity-10 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-secondary text-[64px]">schedule</span>
+</div>
+<div class="relative z-10">
+<p class="text-body-md font-medium text-on-surface mb-4">Dushanba kunlari soat 08:00-10:00 oralig'ida murojaatlar 30% ga ko'payishi kutilmoqda.</p>
+<a class="inline-flex items-center gap-1 text-secondary font-bold text-body-md" href="#">
+                                Grafikni sozlash <span class="material-symbols-outlined text-[18px]">chevron_right</span>
+</a>
+</div>
+</div>
+<div class="bg-tertiary-container/10 border border-tertiary/20 p-5 rounded-2xl relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-3 opacity-10 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-tertiary text-[64px]">warning</span>
+</div>
+<div class="relative z-10">
+<p class="text-body-md font-medium text-on-surface mb-4">Minor mahallasida maishiy chiqindi to'planish tezligi normadan 15% yuqori.</p>
+<a class="inline-flex items-center gap-1 text-tertiary font-bold text-body-md" href="#">
+                                Hududni tekshirish <span class="material-symbols-outlined text-[18px]">chevron_right</span>
+</a>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- FAB for quick actions -->
+<button class="fixed bottom-8 right-8 w-14 h-14 bg-primary text-white rounded-full shadow-lg flex items-center justify-center hover:scale-110 active:scale-95 transition-all z-50">
+<span class="material-symbols-outlined text-[28px]">add</span>
+</button>
+<script>
+        // Simple interactivity for demonstration
+        document.querySelectorAll('.heatmap-cell').forEach(cell => {
+            cell.addEventListener('mouseenter', function() {
+                this.classList.add('ring-2', 'ring-primary', 'z-10');
+            });
+            cell.addEventListener('mouseleave', function() {
+                this.classList.remove('ring-2', 'ring-primary', 'z-10');
+            });
+        });
+    </script>
+</body></html>

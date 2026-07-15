@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+
+<html lang="uz"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>EkoNazorat | Arxiv</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary-fixed-dim": "#ffb4ab",
+                    "secondary": "#855300",
+                    "primary-fixed": "#9bf6b2",
+                    "on-surface": "#111c2d",
+                    "surface-dim": "#cfdaf2",
+                    "surface-container-high": "#dee8ff",
+                    "on-error": "#ffffff",
+                    "error": "#ba1a1a",
+                    "tertiary": "#a9000f",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-container": "#e7eeff",
+                    "surface-container-highest": "#d8e3fb",
+                    "on-primary-fixed": "#00210d",
+                    "on-primary-container": "#abffbf",
+                    "inverse-primary": "#80d998",
+                    "secondary-fixed-dim": "#ffb95f",
+                    "on-background": "#111c2d",
+                    "on-secondary-container": "#684000",
+                    "primary": "#006030",
+                    "on-tertiary-fixed": "#410002",
+                    "on-secondary": "#ffffff",
+                    "inverse-on-surface": "#ecf1ff",
+                    "secondary-container": "#fea619",
+                    "on-secondary-fixed": "#2a1700",
+                    "inverse-surface": "#263143",
+                    "outline": "#6f7a6f",
+                    "on-error-container": "#93000a",
+                    "tertiary-fixed": "#ffdad6",
+                    "on-secondary-fixed-variant": "#653e00",
+                    "primary-fixed-dim": "#80d998",
+                    "on-primary-fixed-variant": "#005228",
+                    "surface-bright": "#f9f9ff",
+                    "surface-tint": "#016d38",
+                    "surface-container-low": "#f0f3ff",
+                    "primary-container": "#1b7a43",
+                    "surface": "#f9f9ff",
+                    "secondary-fixed": "#ffddb8",
+                    "on-tertiary-container": "#ffe7e4",
+                    "on-tertiary": "#ffffff",
+                    "surface-variant": "#d8e3fb",
+                    "outline-variant": "#becabd",
+                    "on-surface-variant": "#3f4940",
+                    "error-container": "#ffdad6",
+                    "background": "#f9f9ff",
+                    "tertiary-container": "#d11c20",
+                    "on-tertiary-fixed-variant": "#93000b",
+                    "on-primary": "#ffffff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "stack-sm": "8px",
+                    "stack-lg": "24px",
+                    "container-max": "1440px",
+                    "margin-mobile": "16px",
+                    "sidebar-width": "280px",
+                    "margin-desktop": "32px",
+                    "stack-md": "16px",
+                    "gutter": "24px"
+            },
+            "fontFamily": {
+                    "body-lg": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "headline-lg-mobile": ["Inter"],
+                    "display-lg": ["Inter"],
+                    "body-md": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "label-md": ["Inter"],
+                    "headline-md": ["Inter"]
+            },
+            "fontSize": {
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "label-sm": ["11px", {"lineHeight": "14px", "fontWeight": "500"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "display-lg": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "headline-lg": ["28px", {"lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f9f9ff;
+        }
+        .archive-row:hover {
+            background-color: rgba(27, 122, 67, 0.04);
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #becabd;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="text-on-surface">
+<!-- SideNavBar Shell -->
+<aside class="fixed left-0 top-0 h-screen w-sidebar-width flex flex-col h-full py-stack-lg px-stack-md border-r border-outline-variant bg-surface shadow-sm z-50">
+<div class="mb-10 px-4">
+<h1 class="text-headline-lg font-headline-lg font-bold text-primary">EkoNazorat</h1>
+<p class="text-label-md font-label-md text-on-surface-variant opacity-70">O'zbekiston Ekologiya</p>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-primary transition-colors hover:bg-surface-container-high rounded-lg group" href="#">
+<span class="material-symbols-outlined" data-icon="map">map</span>
+<span class="font-label-md text-label-md">Xarita</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-primary transition-colors hover:bg-surface-container-high rounded-lg group" href="#">
+<span class="material-symbols-outlined" data-icon="forum">forum</span>
+<span class="font-label-md text-label-md">Murojaatlar</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-primary transition-colors hover:bg-surface-container-high rounded-lg group" href="#">
+<span class="material-symbols-outlined" data-icon="local_shipping">local_shipping</span>
+<span class="font-label-md text-label-md">Transport</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-primary transition-colors hover:bg-surface-container-high rounded-lg group" href="#">
+<span class="material-symbols-outlined" data-icon="location_city">location_city</span>
+<span class="font-label-md text-label-md">Mahallalar</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-primary transition-colors hover:bg-surface-container-high rounded-lg group" href="#">
+<span class="material-symbols-outlined" data-icon="assessment">assessment</span>
+<span class="font-label-md text-label-md">Hisobotlar</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 bg-primary-container text-on-primary-container rounded-lg font-bold" href="#">
+<span class="material-symbols-outlined" data-icon="archive">archive</span>
+<span class="font-label-md text-label-md">Arxiv</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-primary transition-colors hover:bg-surface-container-high rounded-lg group" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-label-md text-label-md">Sozlamalar</span>
+</a>
+</nav>
+<div class="mt-auto px-4">
+<button class="w-full py-3 bg-primary text-white rounded-xl font-bold flex items-center justify-center gap-2 shadow-sm transition-all active:scale-95">
+<span class="material-symbols-outlined text-[20px]" data-icon="add">add</span>
+<span class="text-label-md">Yangi hisobot</span>
+</button>
+</div>
+</aside>
+<!-- TopNavBar Shell -->
+<header class="fixed top-0 right-0 h-16 w-[calc(100%-280px)] bg-surface border-b border-outline-variant flex justify-between items-center px-margin-desktop z-40">
+<div class="flex items-center gap-6">
+<h2 class="text-headline-md font-headline-md font-bold text-primary">EkoNazorat Monitoring</h2>
+<div class="flex items-center gap-2 text-on-surface-variant text-label-md">
+<span class="text-primary font-bold border-b-2 border-primary pb-1">Toshkent shahar</span>
+<span class="material-symbols-outlined scale-75" data-icon="chevron_right">chevron_right</span>
+<span class="hover:text-on-surface cursor-pointer transition-all">Yunusobod tumani</span>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative group">
+<button class="p-2 hover:bg-surface-container-low rounded-full transition-all">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<div class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full border-2 border-surface"></div>
+</div>
+<button class="p-2 hover:bg-surface-container-low rounded-full transition-all">
+<span class="material-symbols-outlined" data-icon="help_outline">help_outline</span>
+</button>
+<div class="flex items-center gap-3 ml-2 border-l border-outline-variant pl-4">
+<div class="text-right">
+<p class="text-label-md font-bold text-on-surface">Admin</p>
+<p class="text-[10px] text-on-surface-variant uppercase tracking-wider">Super Administrator</p>
+</div>
+<div class="w-10 h-10 rounded-full bg-surface-container-highest overflow-hidden border border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="A professional close-up headshot of a government administrator for a clean, corporate ecological dashboard. The lighting is soft and studio-quality, emphasizing a modern and trustworthy persona. The background is a blurred office setting with neutral, cool-toned professional colors. The overall aesthetic is minimalist, corporate, and sharp, reflecting authority and high-level management." src="https://www.gstatic.com/labs-code/stitch/stitch-placeholder-300x300.svg"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="ml-[280px] pt-16 min-h-screen">
+<div class="p-margin-desktop space-y-stack-lg max-w-[1600px] mx-auto">
+<!-- Header Section -->
+<div class="flex justify-between items-end">
+<div>
+<h1 class="text-display-lg font-display-lg text-on-surface">Arxiv</h1>
+<p class="text-body-lg text-on-surface-variant">Yopilgan va rad etilgan murojaatlar · <span class="font-bold text-primary">1,847 ta yozuv</span></p>
+</div>
+<button class="bg-surface-container-lowest border border-outline text-on-surface-variant px-6 py-2.5 rounded-xl flex items-center gap-3 hover:bg-surface-container-high transition-all font-bold text-label-md shadow-sm">
+<span class="material-symbols-outlined text-[20px]" data-icon="file_download">file_download</span>
+                    Tanlanganlarni yuklab olish (PDF/Excel)
+                </button>
+</div>
+<!-- Advanced Filter Panel -->
+<div class="bg-surface border border-outline-variant rounded-2xl shadow-sm p-6 space-y-6">
+<div class="flex items-center justify-between cursor-pointer" onclick="document.getElementById('filter-grid').classList.toggle('hidden')">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary" data-icon="filter_list">filter_list</span>
+<h3 class="font-bold text-headline-md">Murakkab filtrlash</h3>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant transition-transform" data-icon="expand_more">expand_more</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-stack-md" id="filter-grid">
+<div class="space-y-2">
+<label class="text-label-md text-on-surface-variant font-bold">Sana oralig'i</label>
+<div class="relative">
+<input class="w-full bg-surface-container-low border-none rounded-xl px-4 py-3 text-body-md focus:ring-2 focus:ring-primary" placeholder="01.01.2023 - 31.12.2023" type="text"/>
+<span class="absolute right-3 top-3 material-symbols-outlined text-on-surface-variant scale-90" data-icon="calendar_month">calendar_month</span>
+</div>
+</div>
+<div class="space-y-2">
+<label class="text-label-md text-on-surface-variant font-bold">Mahalla</label>
+<select class="w-full bg-surface-container-low border-none rounded-xl px-4 py-3 text-body-md focus:ring-2 focus:ring-primary">
+<option>Barcha mahallalar</option>
+<option>Yunusobod 19-kvartal</option>
+<option>Minor</option>
+<option>Bodomzor</option>
+</select>
+</div>
+<div class="space-y-2">
+<label class="text-label-md text-on-surface-variant font-bold">Holati</label>
+<div class="flex gap-2">
+<button class="flex-1 bg-primary text-white py-3 rounded-xl text-label-md font-bold">Tozalangan</button>
+<button class="flex-1 bg-surface-container-high text-on-surface-variant py-3 rounded-xl text-label-md font-bold">Rad etilgan</button>
+</div>
+</div>
+<div class="space-y-2">
+<label class="text-label-md text-on-surface-variant font-bold">Texnika</label>
+<select class="w-full bg-surface-container-low border-none rounded-xl px-4 py-3 text-body-md focus:ring-2 focus:ring-primary">
+<option>Barcha texnikalar</option>
+<option>ISUZU Refuzer</option>
+<option>MAN TGS</option>
+</select>
+</div>
+<div class="flex items-end pb-1">
+<label class="flex items-center gap-3 cursor-pointer select-none">
+<div class="relative">
+<input class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-surface-container-highest rounded-full peer peer-checked:bg-primary transition-all after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:after:translate-x-full peer-checked:after:border-white"></div>
+</div>
+<span class="text-label-md font-bold text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[18px] text-secondary" data-icon="bolt" style="font-variation-settings: 'FILL' 1;">bolt</span>
+                                AI tasdiqlagan
+                            </span>
+</label>
+</div>
+</div>
+</div>
+<!-- Data Table Section -->
+<div class="bg-surface border border-outline-variant rounded-2xl shadow-sm overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low border-b border-outline-variant">
+<th class="px-6 py-4 text-label-md font-bold text-on-surface-variant">Rasm</th>
+<th class="px-6 py-4 text-label-md font-bold text-on-surface-variant">ID / Manzil</th>
+<th class="px-6 py-4 text-label-md font-bold text-on-surface-variant">Mahalla</th>
+<th class="px-6 py-4 text-label-md font-bold text-on-surface-variant">Sarflangan vaqt</th>
+<th class="px-6 py-4 text-label-md font-bold text-on-surface-variant">Vizuallashtirish</th>
+<th class="px-6 py-4 text-label-md font-bold text-on-surface-variant text-right">Amallar</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/30">
+<!-- Archive Row 1 -->
+<tr class="archive-row group transition-all duration-200 cursor-pointer" onclick="toggleDetails('details-1')">
+<td class="px-6 py-4">
+<div class="w-16 h-12 rounded-lg bg-surface-container-highest overflow-hidden grayscale group-hover:grayscale-0 transition-all">
+<img class="w-full h-full object-cover" data-alt="A photo showing a cleaned-up street corner in Tashkent where a trash heap used to be. The pavement is clear, and the background shows a typical modern residential building. The lighting is late afternoon, casting long, soft shadows. The visual style is crisp and documentary-like, emphasizing a successful ecological cleanup for an archive record." src="https://www.gstatic.com/labs-code/stitch/stitch-placeholder-300x300.svg"/>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex flex-col">
+<span class="text-label-md font-bold text-on-surface-variant">#MR-2481</span>
+<span class="text-body-md text-on-surface-variant/80">Bodomzor ko'chasi, 12-uy</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="text-body-md font-medium text-on-surface-variant">Minor mahallasi</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-primary" data-icon="verified">verified</span>
+<span class="text-body-md font-bold text-primary">4.2 soatda yopilgan</span>
+</div>
+<span class="text-[11px] text-on-surface-variant opacity-60 italic">Yopilgan: 12.11.2023</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex gap-1">
+<div class="bg-surface-container-highest p-1.5 rounded-lg border border-outline-variant hover:border-primary transition-all">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="photo_camera">photo_camera</span>
+</div>
+<div class="bg-surface-container-highest p-1.5 rounded-lg border border-outline-variant hover:border-primary transition-all">
+<span class="material-symbols-outlined text-primary" data-icon="compare">compare</span>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-primary hover:bg-primary/10 px-4 py-2 rounded-xl font-bold text-label-md transition-all border border-primary/20">
+                                        Qayta ochish
+                                    </button>
+</td>
+</tr>
+<!-- Details Row 1 (Hidden by default) -->
+<tr class="hidden bg-surface-container-low/50" id="details-1">
+<td class="p-0" colspan="6">
+<div class="p-6 grid grid-cols-2 gap-8 border-x-4 border-primary/20">
+<div class="space-y-4">
+<h4 class="text-label-md font-bold uppercase tracking-widest text-on-surface-variant/70 flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]" data-icon="timeline">timeline</span>
+                                                Murojaat tarixi
+                                            </h4>
+<div class="space-y-4 pl-2 border-l border-outline-variant ml-2">
+<div class="relative pl-6">
+<div class="absolute -left-[5px] top-1.5 w-2.5 h-2.5 bg-outline-variant rounded-full"></div>
+<p class="text-body-md font-bold">Murojaat kelib tushdi</p>
+<p class="text-label-sm text-on-surface-variant">12.11.2023, 08:30</p>
+</div>
+<div class="relative pl-6">
+<div class="absolute -left-[5px] top-1.5 w-2.5 h-2.5 bg-secondary-container rounded-full"></div>
+<p class="text-body-md font-bold">Operator tasdiqladi</p>
+<p class="text-label-sm text-on-surface-variant">12.11.2023, 09:15</p>
+</div>
+<div class="relative pl-6">
+<div class="absolute -left-[5px] top-1.5 w-2.5 h-2.5 bg-primary rounded-full"></div>
+<p class="text-body-md font-bold">Muammo bartaraf etildi</p>
+<p class="text-label-sm text-on-surface-variant">12.11.2023, 12:42</p>
+</div>
+</div>
+</div>
+<div class="space-y-4">
+<h4 class="text-label-md font-bold uppercase tracking-widest text-on-surface-variant/70">Oldin va Keyin</h4>
+<div class="flex gap-4">
+<div class="flex-1 rounded-xl overflow-hidden shadow-md group relative">
+<img class="w-full h-40 object-cover grayscale" data-alt="A 'Before' photo of an ecological violation in a residential area of Uzbekistan. There is a small pile of construction debris and leaves on a sidewalk. The lighting is overcast, creating a somber mood. The style is raw, journalistic, and realistic, using natural colors to document the initial problem state for monitoring purposes." src="https://www.gstatic.com/labs-code/stitch/stitch-placeholder-300x300.svg"/>
+<div class="absolute top-2 left-2 bg-error text-white text-[10px] px-2 py-1 rounded-full font-bold">OLDIN</div>
+</div>
+<div class="flex-1 rounded-xl overflow-hidden shadow-md group relative">
+<img class="w-full h-40 object-cover" data-alt="An 'After' photo showing the same street corner from the previous image, now perfectly clean and swept. A small green sapling has been planted nearby, symbolizing ecological renewal. The lighting is bright and sunny, highlighting a positive transformation. The style is vibrant, professional, and clean, showcasing the successful resolution of an ecological issue." src="https://www.gstatic.com/labs-code/stitch/stitch-placeholder-300x300.svg"/>
+<div class="absolute top-2 left-2 bg-primary text-white text-[10px] px-2 py-1 rounded-full font-bold">KEYIN</div>
+</div>
+</div>
+</div>
+</div>
+</td>
+</tr>
+<!-- Archive Row 2 (Rejected) -->
+<tr class="archive-row group transition-all duration-200 cursor-pointer" onclick="toggleDetails('details-2')">
+<td class="px-6 py-4">
+<div class="w-16 h-12 rounded-lg bg-surface-container-highest overflow-hidden grayscale group-hover:grayscale-0 transition-all">
+<img class="w-full h-full object-cover" data-alt="A close-up photo of a healthy green area in an urban park in Tashkent, incorrectly reported as an ecological violation. The grass is lush and well-maintained, and the sun is shining through the leaves of a plane tree. The photography style is warm and aesthetic, emphasizing the beauty of the preserved natural spot. It's meant for a dashboard record showing why a report was rejected." src="https://www.gstatic.com/labs-code/stitch/stitch-placeholder-300x300.svg"/>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex flex-col">
+<span class="text-label-md font-bold text-on-surface-variant">#MR-2315</span>
+<span class="text-body-md text-on-surface-variant/80">Yunusobod 19, Bog' ko'chasi</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="text-body-md font-medium text-on-surface-variant">Yunusobod 19-kvartal</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-error" data-icon="cancel">cancel</span>
+<span class="text-body-md font-bold text-error">Rad etilgan</span>
+</div>
+<span class="text-[11px] text-on-surface-variant opacity-60 italic">Sabab: Noto'g'ri ma'lumot</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex gap-1">
+<div class="bg-surface-container-highest p-1.5 rounded-lg border border-outline-variant">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="photo_camera">photo_camera</span>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-primary hover:bg-primary/10 px-4 py-2 rounded-xl font-bold text-label-md transition-all border border-primary/20">
+                                        Qayta ochish
+                                    </button>
+</td>
+</tr>
+<tr class="hidden bg-surface-container-low/50" id="details-2">
+<td class="p-6" colspan="6">
+<div class="bg-white border border-outline-variant p-6 rounded-2xl flex items-start gap-4">
+<span class="material-symbols-outlined text-error scale-125" data-icon="info">info</span>
+<div>
+<h4 class="font-bold text-on-surface mb-2">Rad etish sababi:</h4>
+<p class="text-body-md text-on-surface-variant">Murojaatda ko'rsatilgan joyda hech qanday chiqindi yoki ekologik qoidabuzarlik aniqlanmadi. Suratda tasvirlangan holat mavsumiy barg to'kilishi bo'lib, u hududiy obodonlashtirish rejasi asosida bartaraf etilmoqda.</p>
+<div class="mt-4 p-3 bg-surface-container-lowest rounded-lg border border-outline-variant inline-flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[18px]" data-icon="person" style="font-variation-settings: 'FILL' 1;">person</span>
+<span class="text-label-md font-bold">Inspektor: A. Karimov</span>
+</div>
+</div>
+</div>
+</td>
+</tr>
+<!-- More rows would go here... -->
+</tbody>
+</table>
+</div>
+<!-- Pagination / Footer Notice -->
+<div class="px-6 py-4 bg-surface-container-lowest border-t border-outline-variant flex items-center justify-between">
+<p class="text-label-sm text-on-surface-variant italic">Arxiv yozuvlari 3 yil saqlanadi</p>
+<div class="flex items-center gap-4">
+<span class="text-label-md text-on-surface-variant">1-10 dan 1,847 ta</span>
+<div class="flex gap-1">
+<button class="p-2 rounded-lg bg-surface-container-high hover:bg-primary hover:text-white transition-all">
+<span class="material-symbols-outlined" data-icon="chevron_left">chevron_left</span>
+</button>
+<button class="p-2 rounded-lg bg-surface-container-high hover:bg-primary hover:text-white transition-all">
+<span class="material-symbols-outlined" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<script>
+        function toggleDetails(id) {
+            const row = document.getElementById(id);
+            if (row.classList.contains('hidden')) {
+                row.classList.remove('hidden');
+            } else {
+                row.classList.add('hidden');
+            }
+        }
+
+        // Add micro-interaction for active scaling
+        document.querySelectorAll('button').forEach(btn => {
+            btn.addEventListener('mousedown', () => btn.classList.add('scale-95'));
+            btn.addEventListener('mouseup', () => btn.classList.remove('scale-95'));
+            btn.addEventListener('mouseleave', () => btn.classList.remove('scale-95'));
+        });
+    </script>
+</body></html>

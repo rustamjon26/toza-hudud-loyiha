@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+
+<html class="light" lang="uz-UZ"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>EkoNazorat - Murojaatlar boshqaruvi</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary-fixed-variant": "#005228",
+                        "error": "#ba1a1a",
+                        "outline": "#6f7a6f",
+                        "inverse-on-surface": "#ecf1ff",
+                        "background": "#f9f9ff",
+                        "surface-bright": "#f9f9ff",
+                        "tertiary-fixed": "#ffdad6",
+                        "on-surface": "#111c2d",
+                        "on-error-container": "#93000a",
+                        "on-secondary-fixed": "#2a1700",
+                        "on-surface-variant": "#3f4940",
+                        "on-secondary": "#ffffff",
+                        "surface-container-high": "#dee8ff",
+                        "outline-variant": "#becabd",
+                        "on-secondary-fixed-variant": "#653e00",
+                        "on-error": "#ffffff",
+                        "tertiary-container": "#d11c20",
+                        "on-tertiary-fixed": "#410002",
+                        "secondary-container": "#fea619",
+                        "on-tertiary": "#ffffff",
+                        "surface": "#f9f9ff",
+                        "on-tertiary-fixed-variant": "#93000b",
+                        "surface-tint": "#016d38",
+                        "secondary-fixed": "#ffddb8",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary-fixed": "#00210d",
+                        "tertiary-fixed-dim": "#ffb4ab",
+                        "surface-dim": "#cfdaf2",
+                        "error-container": "#ffdad6",
+                        "on-secondary-container": "#684000",
+                        "primary-fixed-dim": "#80d998",
+                        "on-primary-container": "#abffbf",
+                        "inverse-surface": "#263143",
+                        "surface-container-low": "#f0f3ff",
+                        "secondary": "#855300",
+                        "inverse-primary": "#80d998",
+                        "tertiary": "#a9000f",
+                        "on-background": "#111c2d",
+                        "primary-fixed": "#9bf6b2",
+                        "surface-variant": "#d8e3fb",
+                        "primary": "#006030",
+                        "surface-container-highest": "#d8e3fb",
+                        "surface-container": "#e7eeff",
+                        "secondary-fixed-dim": "#ffb95f",
+                        "on-primary": "#ffffff",
+                        "on-tertiary-container": "#ffe7e4",
+                        "primary-container": "#1b7a43"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-mobile": "16px",
+                        "sidebar-width": "280px",
+                        "stack-sm": "8px",
+                        "margin-desktop": "32px",
+                        "container-max": "1440px",
+                        "stack-lg": "24px",
+                        "gutter": "24px",
+                        "stack-md": "16px"
+                    },
+                    "fontFamily": {
+                        "headline-lg-mobile": ["Inter"],
+                        "label-md": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "body-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "display-lg": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "label-sm": ["11px", {"lineHeight": "14px", "fontWeight": "500"}],
+                        "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "headline-lg": ["28px", {"lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .report-row:hover .row-actions { opacity: 1; }
+        .row-actions { opacity: 0; transition: opacity 0.2s ease; }
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #becabd; border-radius: 10px; }
+    </style>
+</head>
+<body class="bg-background text-on-surface">
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-screen w-[280px] bg-surface dark:bg-inverse-surface shadow-sm flex flex-col py-stack-lg px-stack-md border-r border-outline-variant dark:border-outline z-50">
+<div class="flex items-center gap-3 mb-stack-lg px-4">
+<div class="w-10 h-10 bg-primary rounded-xl flex items-center justify-center text-white">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">eco</span>
+</div>
+<div>
+<h1 class="text-headline-md font-headline-md font-bold text-primary">EkoNazorat</h1>
+<p class="text-label-sm text-on-surface-variant uppercase tracking-wider">O'zbekiston Ekologiya</p>
+</div>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-primary transition-colors hover:bg-surface-container-high rounded-lg group" href="#">
+<span class="material-symbols-outlined">map</span>
+<span class="text-body-md font-body-md">Xarita</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 bg-primary-container text-on-primary-container rounded-lg font-bold" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">forum</span>
+<span class="text-body-md font-body-md">Murojaatlar</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-primary transition-colors hover:bg-surface-container-high rounded-lg" href="#">
+<span class="material-symbols-outlined">local_shipping</span>
+<span class="text-body-md font-body-md">Transport</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-primary transition-colors hover:bg-surface-container-high rounded-lg" href="#">
+<span class="material-symbols-outlined">location_city</span>
+<span class="text-body-md font-body-md">Mahallalar</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-primary transition-colors hover:bg-surface-container-high rounded-lg" href="#">
+<span class="material-symbols-outlined">assessment</span>
+<span class="text-body-md font-body-md">Hisobotlar</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-primary transition-colors hover:bg-surface-container-high rounded-lg" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-body-md font-body-md">Sozlamalar</span>
+</a>
+</nav>
+<button class="mt-auto bg-primary text-white py-3 px-4 rounded-xl flex items-center justify-center gap-2 font-bold active:scale-95 transition-transform">
+<span class="material-symbols-outlined">add</span>
+<span>Yangi hisobot</span>
+</button>
+</aside>
+<!-- Main Content Area -->
+<main class="ml-[280px] min-h-screen">
+<!-- TopNavBar -->
+<header class="h-16 w-full flex justify-between items-center px-margin-desktop bg-surface sticky top-0 z-40 border-b border-outline-variant">
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-2 text-on-surface-variant text-label-md">
+<span class="text-primary font-bold border-b-2 border-primary pb-1">Toshkent shahar</span>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+<span class="hover:text-on-surface cursor-pointer transition-all">Yunusobod tumani</span>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative hidden lg:block">
+<input class="bg-surface-container-low border-none rounded-full px-10 py-2 w-72 text-body-md focus:ring-2 focus:ring-primary" placeholder="ID yoki manzil bo'yicha qidirish" type="text"/>
+<span class="material-symbols-outlined absolute left-3 top-2 text-outline">search</span>
+</div>
+<div class="flex items-center gap-2">
+<button class="p-2 hover:bg-surface-container-low rounded-full transition-all relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<button class="p-2 hover:bg-surface-container-low rounded-full transition-all">
+<span class="material-symbols-outlined">help_outline</span>
+</button>
+</div>
+<div class="flex items-center gap-3 pl-4 border-l border-outline-variant">
+<div class="text-right">
+<p class="text-label-md font-bold text-on-surface">Admin</p>
+<p class="text-[10px] text-outline uppercase tracking-tighter">Yunusobod</p>
+</div>
+<img class="w-10 h-10 rounded-full border-2 border-primary-container" data-alt="A professional studio portrait of a central Asian male administrator in his 40s wearing a crisp white shirt. The lighting is soft and corporate, with a neutral gray background. High-quality photography style with a professional, trustworthy demeanor, consistent with a government digital platform aesthetic." src="https://www.gstatic.com/labs-code/stitch/stitch-placeholder-300x300.svg"/>
+</div>
+</div>
+</header>
+<!-- Page Canvas -->
+<div class="p-margin-desktop space-y-6">
+<!-- Page Header -->
+<div class="flex justify-between items-end">
+<div>
+<div class="flex items-center gap-3 mb-1">
+<h2 class="text-display-lg font-display-lg text-on-surface">Murojaatlar</h2>
+<span class="px-3 py-1 bg-surface-container-highest text-primary font-bold rounded-full text-label-md">Jami: 248</span>
+</div>
+<p class="text-body-md text-on-surface-variant">Chiindi va chiqindixonalar bo'yicha kelib tushgan murojaatlar boshqaruvi</p>
+</div>
+<button class="bg-primary text-on-primary py-3 px-6 rounded-xl flex items-center gap-2 font-bold shadow-sm hover:shadow-md transition-all active:scale-95">
+<span class="material-symbols-outlined">add_circle</span>
+<span>Yangi murojaat</span>
+</button>
+</div>
+<!-- Filter Toolbar -->
+<div class="bg-surface rounded-2xl shadow-sm p-4 space-y-4 border border-outline-variant">
+<div class="flex flex-wrap items-center justify-between gap-4">
+<!-- Status Tabs -->
+<div class="flex bg-surface-container-low p-1 rounded-xl">
+<button class="px-4 py-2 bg-white text-primary font-bold rounded-lg shadow-sm text-label-md transition-all">Barchasi <span class="ml-1 opacity-60">248</span></button>
+<button class="px-4 py-2 text-on-surface-variant hover:text-on-surface font-medium text-label-md transition-all">Ochiq <span class="ml-1 text-primary">23</span></button>
+<button class="px-4 py-2 text-on-surface-variant hover:text-on-surface font-medium text-label-md transition-all">Jarayonda <span class="ml-1 text-secondary">12</span></button>
+<button class="px-4 py-2 text-on-surface-variant hover:text-on-surface font-medium text-label-md transition-all">Tozalangan <span class="ml-1 text-primary-container">201</span></button>
+<button class="px-4 py-2 text-on-surface-variant hover:text-on-surface font-medium text-label-md transition-all">Rad etilgan <span class="ml-1 text-error">12</span></button>
+</div>
+<!-- Actions Area -->
+<div class="flex items-center gap-2">
+<button class="flex items-center gap-2 px-4 py-2 border border-outline-variant rounded-xl text-body-md font-medium hover:bg-surface-container-low transition-all">
+<span class="material-symbols-outlined text-[20px]">filter_list</span>
+<span>Filtrlar</span>
+</button>
+<button class="flex items-center gap-2 px-4 py-2 border border-outline-variant rounded-xl text-body-md font-medium hover:bg-surface-container-low transition-all">
+<span class="material-symbols-outlined text-[20px]">file_download</span>
+<span>Eksport</span>
+</button>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+<div class="relative">
+<label class="text-[10px] uppercase font-bold text-outline absolute left-3 -top-2 bg-surface px-1 z-10">Mahalla</label>
+<select class="w-full bg-surface border border-outline-variant rounded-xl py-3 px-3 text-body-md focus:ring-2 focus:ring-primary focus:border-primary appearance-none">
+<option>Barcha mahallalar</option>
+<option>Minor</option>
+<option>Bodomzor</option>
+<option>Obod</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-3 text-outline pointer-events-none">expand_more</span>
+</div>
+<div class="relative">
+<label class="text-[10px] uppercase font-bold text-outline absolute left-3 -top-2 bg-surface px-1 z-10">Muhimlik</label>
+<select class="w-full bg-surface border border-outline-variant rounded-xl py-3 px-3 text-body-md focus:ring-2 focus:ring-primary focus:border-primary appearance-none">
+<option>Barchasi</option>
+<option>Katta (Kritik)</option>
+<option>O'rta</option>
+<option>Kichik</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-3 text-outline pointer-events-none">expand_more</span>
+</div>
+<div class="relative">
+<label class="text-[10px] uppercase font-bold text-outline absolute left-3 -top-2 bg-surface px-1 z-10">Sana oralig'i</label>
+<div class="flex items-center w-full bg-surface border border-outline-variant rounded-xl py-3 px-3 text-body-md group cursor-pointer">
+<span class="material-symbols-outlined text-outline mr-2 text-[20px]">calendar_today</span>
+<span class="flex-1">01.10.2023 - 31.10.2023</span>
+</div>
+</div>
+<div class="relative">
+<input class="w-full bg-surface border border-outline-variant rounded-xl py-3 pl-10 pr-4 text-body-md focus:ring-2 focus:ring-primary focus:border-primary" placeholder="Qidirish..." type="text"/>
+<span class="material-symbols-outlined absolute left-3 top-3 text-outline">search</span>
+</div>
+</div>
+</div>
+<!-- Bulk Action Bar (Hidden by default) -->
+<div class="hidden animate-in fade-in slide-in-from-top-4 duration-300" id="bulk-bar">
+<div class="bg-primary-container text-on-primary-container px-6 py-4 rounded-2xl flex justify-between items-center shadow-lg border border-primary">
+<div class="flex items-center gap-4">
+<span class="font-bold text-headline-md">3 ta tanlandi</span>
+<div class="h-6 w-[1px] bg-on-primary-container opacity-20"></div>
+<button class="flex items-center gap-2 hover:bg-white/10 px-3 py-2 rounded-lg transition-all">
+<span class="material-symbols-outlined">group_add</span>
+<span class="text-label-md">Brigada biriktirish</span>
+</button>
+<button class="flex items-center gap-2 hover:bg-white/10 px-3 py-2 rounded-lg transition-all">
+<span class="material-symbols-outlined">archive</span>
+<span class="text-label-md">Arxivlash</span>
+</button>
+</div>
+<div class="flex items-center gap-3">
+<button class="px-4 py-2 bg-white text-primary font-bold rounded-xl text-label-md">Bajarish</button>
+<button class="p-2 hover:bg-white/10 rounded-full transition-all" onclick="document.getElementById('bulk-bar').classList.add('hidden')">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Data Table Container -->
+<div class="bg-surface rounded-2xl shadow-sm border border-outline-variant overflow-hidden">
+<div class="overflow-x-auto custom-scrollbar">
+<table class="w-full text-left border-collapse">
+<thead class="bg-surface-container-low border-b border-outline-variant">
+<tr>
+<th class="p-4 w-12 text-center">
+<input class="rounded border-outline-variant text-primary focus:ring-primary cursor-pointer" onclick="document.getElementById('bulk-bar').classList.toggle('hidden')" type="checkbox"/>
+</th>
+<th class="p-4 text-label-md text-outline uppercase tracking-wider">Murojaat</th>
+<th class="p-4 text-label-md text-outline uppercase tracking-wider">Manzil &amp; Mahalla</th>
+<th class="p-4 text-label-md text-outline uppercase tracking-wider">Muhimlik</th>
+<th class="p-4 text-label-md text-outline uppercase tracking-wider">Holat</th>
+<th class="p-4 text-label-md text-outline uppercase tracking-wider">Biriktirilgan</th>
+<th class="p-4 text-label-md text-outline uppercase tracking-wider">Vaqt</th>
+<th class="p-4 text-label-md text-outline uppercase tracking-wider w-16"></th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<!-- Row 1: High Priority -->
+<tr class="report-row bg-white hover:bg-surface-container-low transition-all cursor-pointer border-l-4 border-error">
+<td class="p-4 text-center">
+<input class="rounded border-outline-variant text-primary focus:ring-primary cursor-pointer" type="checkbox"/>
+</td>
+<td class="p-4">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 rounded-lg bg-surface-container overflow-hidden border border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="A close-up, high-resolution documentary photograph of an overflowing green community trash bin in a sunny suburban neighborhood. Piles of plastic bags and cardboard boxes are scattered around the base. The lighting is direct afternoon sun, creating high contrast. Professional journalistic style, sharp focus on the waste materials." src="https://www.gstatic.com/labs-code/stitch/stitch-placeholder-300x300.svg"/>
+</div>
+<div>
+<p class="text-body-md font-bold text-on-surface">#MR-2481</p>
+<span class="inline-flex items-center px-1.5 py-0.5 rounded bg-surface-container-highest text-[10px] font-bold text-on-surface-variant">×7 takroriy</span>
+</div>
+</div>
+</td>
+<td class="p-4">
+<p class="text-body-md font-medium">Amir Temur ko'chasi, 45</p>
+<p class="text-label-sm text-outline">Minor mahallasi</p>
+</td>
+<td class="p-4">
+<span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-error-container text-on-error-container text-label-md font-bold">
+<span class="w-2 h-2 rounded-full bg-error animate-pulse"></span>
+                                        Katta
+                                    </span>
+</td>
+<td class="p-4">
+<span class="inline-flex items-center px-3 py-1 rounded-lg bg-surface-container-high text-on-surface-variant text-label-md font-bold border border-outline-variant">
+                                        Ochiq
+                                    </span>
+</td>
+<td class="p-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-outline text-[20px]">local_shipping</span>
+<span class="text-label-sm text-outline italic">Biriktirilmagan</span>
+</div>
+</td>
+<td class="p-4">
+<p class="text-label-sm font-medium">Bugun, 09:24</p>
+</td>
+<td class="p-4 relative">
+<div class="row-actions flex gap-1">
+<button class="p-2 hover:bg-primary-container hover:text-on-primary-container rounded-lg transition-all" title="Xaritada ko'rish">
+<span class="material-symbols-outlined text-[20px]">map</span>
+</button>
+<button class="p-2 hover:bg-primary-container hover:text-on-primary-container rounded-lg transition-all" title="Brigada biriktirish">
+<span class="material-symbols-outlined text-[20px]">assignment_ind</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 2: Medium Priority / In Progress -->
+<tr class="report-row bg-white hover:bg-surface-container-low transition-all cursor-pointer border-l-4 border-secondary">
+<td class="p-4 text-center">
+<input class="rounded border-outline-variant text-primary focus:ring-primary cursor-pointer" type="checkbox"/>
+</td>
+<td class="p-4">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 rounded-lg bg-surface-container overflow-hidden border border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="A wide-angle urban photography shot of a pile of construction debris left on a sidewalk near a modern apartment building. The scene includes bricks, wooden pallets, and dusty cement bags. The lighting is overcast and soft, highlighting textures. Realistic, documentary style with muted colors and a focus on urban maintenance." src="https://www.gstatic.com/labs-code/stitch/stitch-placeholder-300x300.svg"/>
+</div>
+<div>
+<p class="text-body-md font-bold text-on-surface">#MR-2479</p>
+</div>
+</div>
+</td>
+<td class="p-4">
+<p class="text-body-md font-medium">Osiyo ko'chasi, 12-bosh</p>
+<p class="text-label-sm text-outline">Bodomzor mahallasi</p>
+</td>
+<td class="p-4">
+<span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container text-label-md font-bold">
+                                        O'rta
+                                    </span>
+</td>
+<td class="p-4">
+<span class="inline-flex items-center px-3 py-1 rounded-lg bg-secondary/10 text-secondary text-label-md font-bold border border-secondary/20">
+                                        Jarayonda
+                                    </span>
+</td>
+<td class="p-4">
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 rounded-full bg-secondary flex items-center justify-center text-[10px] text-white font-bold">01</div>
+<span class="text-label-sm font-medium">Maxsustrans-72</span>
+</div>
+</td>
+<td class="p-4">
+<p class="text-label-sm font-medium">Kecha, 18:45</p>
+</td>
+<td class="p-4">
+<div class="row-actions flex gap-1">
+<button class="p-2 hover:bg-primary-container hover:text-on-primary-container rounded-lg transition-all" title="Xaritada ko'rish">
+<span class="material-symbols-outlined text-[20px]">map</span>
+</button>
+<button class="p-2 hover:bg-primary-container hover:text-on-primary-container rounded-lg transition-all" title="Batafsil">
+<span class="material-symbols-outlined text-[20px]">visibility</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 3: Success / Completed -->
+<tr class="report-row bg-white hover:bg-surface-container-low transition-all cursor-pointer border-l-4 border-primary">
+<td class="p-4 text-center">
+<input class="rounded border-outline-variant text-primary focus:ring-primary cursor-pointer" type="checkbox"/>
+</td>
+<td class="p-4">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 rounded-lg bg-surface-container overflow-hidden border border-outline-variant grayscale">
+<img class="w-full h-full object-cover" data-alt="A bright and clean outdoor photograph showing a recently swept park path next to a clear blue recycling bin. Green grass and well-maintained trees are in the background. The lighting is early morning sun, warm and inviting. Peaceful, successful, and clean aesthetic representing ecological victory." src="https://www.gstatic.com/labs-code/stitch/stitch-placeholder-300x300.svg"/>
+</div>
+<div>
+<p class="text-body-md font-bold text-outline line-through">#MR-2475</p>
+</div>
+</div>
+</td>
+<td class="p-4">
+<p class="text-body-md font-medium text-outline">Shahrisabz, 2</p>
+<p class="text-label-sm text-outline/60">Obod mahallasi</p>
+</td>
+<td class="p-4">
+<span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-primary-fixed-dim text-on-primary-fixed-variant text-label-md font-bold opacity-60">
+                                        Kichik
+                                    </span>
+</td>
+<td class="p-4">
+<span class="inline-flex items-center px-3 py-1 rounded-lg bg-primary/10 text-primary text-label-md font-bold border border-primary/20">
+                                        Tozalangan
+                                    </span>
+</td>
+<td class="p-4">
+<div class="flex items-center gap-2 opacity-60">
+<div class="w-6 h-6 rounded-full bg-primary flex items-center justify-center text-[10px] text-white font-bold">14</div>
+<span class="text-label-sm">Ekopark Servis</span>
+</div>
+</td>
+<td class="p-4">
+<p class="text-label-sm text-outline">2 kun avval</p>
+</td>
+<td class="p-4">
+<div class="row-actions flex gap-1">
+<button class="p-2 hover:bg-primary-container hover:text-on-primary-container rounded-lg transition-all">
+<span class="material-symbols-outlined text-[20px]">history</span>
+</button>
+<button class="p-2 hover:bg-primary-container hover:text-on-primary-container rounded-lg transition-all">
+<span class="material-symbols-outlined text-[20px]">more_vert</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination -->
+<div class="p-4 bg-surface-container-low flex flex-col md:flex-row justify-between items-center gap-4 border-t border-outline-variant">
+<div class="flex items-center gap-3">
+<p class="text-label-md text-on-surface-variant">Ko'rsatish:</p>
+<select class="bg-surface border border-outline-variant rounded-lg text-body-md py-1 px-3 focus:ring-primary focus:border-primary">
+<option>10</option>
+<option selected="">20</option>
+<option>50</option>
+</select>
+<p class="text-label-md text-on-surface-variant">248 tadan 1-20 ko'rsatilmoqda</p>
+</div>
+<div class="flex items-center gap-1">
+<button class="p-2 rounded-lg hover:bg-white text-outline disabled:opacity-30" disabled="">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="w-8 h-8 rounded-lg bg-primary text-white font-bold text-label-md shadow-sm">1</button>
+<button class="w-8 h-8 rounded-lg hover:bg-white text-on-surface font-medium text-label-md transition-all">2</button>
+<button class="w-8 h-8 rounded-lg hover:bg-white text-on-surface font-medium text-label-md transition-all">3</button>
+<span class="px-2 text-outline">...</span>
+<button class="w-8 h-8 rounded-lg hover:bg-white text-on-surface font-medium text-label-md transition-all">13</button>
+<button class="p-2 rounded-lg hover:bg-white text-on-surface transition-all">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Dashboard Insight Cards (Secondary content) -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter">
+<div class="bg-primary-container/20 p-6 rounded-2xl border border-primary/10 flex items-center gap-4">
+<div class="w-14 h-14 bg-primary text-white rounded-2xl flex items-center justify-center shadow-lg">
+<span class="material-symbols-outlined text-[32px]">speed</span>
+</div>
+<div>
+<p class="text-label-md text-primary font-bold uppercase tracking-wider">O'rtacha tozalash vaqti</p>
+<h4 class="text-headline-lg font-headline-lg text-on-primary-fixed-variant">4s 22d</h4>
+</div>
+</div>
+<div class="bg-secondary-container/20 p-6 rounded-2xl border border-secondary/10 flex items-center gap-4">
+<div class="w-14 h-14 bg-secondary text-white rounded-2xl flex items-center justify-center shadow-lg">
+<span class="material-symbols-outlined text-[32px]">warning</span>
+</div>
+<div>
+<p class="text-label-md text-secondary font-bold uppercase tracking-wider">Kritik hududlar</p>
+<h4 class="text-headline-lg font-headline-lg text-on-secondary-container">12 nuqta</h4>
+</div>
+</div>
+<div class="bg-surface p-6 rounded-2xl border border-outline-variant flex items-center gap-4 shadow-sm">
+<div class="w-14 h-14 bg-surface-container-highest text-on-surface-variant rounded-2xl flex items-center justify-center">
+<span class="material-symbols-outlined text-[32px]">bar_chart</span>
+</div>
+<div>
+<p class="text-label-md text-outline font-bold uppercase tracking-wider">Oylik samaradorlik</p>
+<div class="flex items-baseline gap-2">
+<h4 class="text-headline-lg font-headline-lg text-on-surface">94.2%</h4>
+<span class="text-primary text-label-sm font-bold flex items-center">
+<span class="material-symbols-outlined text-[14px]">trending_up</span> 1.2%
+                            </span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<script>
+        // Simple micro-interaction for selection
+        const mainCheckbox = document.querySelector('thead input[type="checkbox"]');
+        const bulkBar = document.getElementById('bulk-bar');
+        const checkboxes = document.querySelectorAll('tbody input[type="checkbox"]');
+
+        mainCheckbox.addEventListener('change', (e) => {
+            checkboxes.forEach(cb => {
+                cb.checked = e.target.checked;
+                cb.closest('tr').classList.toggle('bg-primary/5', e.target.checked);
+            });
+            toggleBulkBar();
+        });
+
+        checkboxes.forEach(cb => {
+            cb.addEventListener('change', () => {
+                cb.closest('tr').classList.toggle('bg-primary/5', cb.checked);
+                toggleBulkBar();
+            });
+        });
+
+        function toggleBulkBar() {
+            const anyChecked = Array.from(checkboxes).some(cb => cb.checked);
+            if (anyChecked) {
+                bulkBar.classList.remove('hidden');
+            } else {
+                bulkBar.classList.add('hidden');
+            }
+        }
+    </script>
+</body></html>

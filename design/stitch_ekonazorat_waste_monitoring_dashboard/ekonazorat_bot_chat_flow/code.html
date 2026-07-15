@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+
+<html class="light" lang="uz"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>EkoNazorat Bot - Telegram UI</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary": "#855300",
+                        "on-tertiary": "#ffffff",
+                        "surface-dim": "#cfdaf2",
+                        "on-background": "#111c2d",
+                        "on-secondary-fixed-variant": "#653e00",
+                        "on-error-container": "#93000a",
+                        "surface-variant": "#d8e3fb",
+                        "tertiary-container": "#d11c20",
+                        "inverse-primary": "#80d998",
+                        "tertiary": "#a9000f",
+                        "surface-container-low": "#f0f3ff",
+                        "outline": "#6f7a6f",
+                        "primary-fixed": "#9bf6b2",
+                        "on-primary-fixed-variant": "#005228",
+                        "primary": "#006030",
+                        "on-secondary-fixed": "#2a1700",
+                        "on-primary-fixed": "#00210d",
+                        "surface-tint": "#016d38",
+                        "on-tertiary-fixed": "#410002",
+                        "error-container": "#ffdad6",
+                        "on-tertiary-container": "#ffe7e4",
+                        "primary-fixed-dim": "#80d998",
+                        "inverse-on-surface": "#ecf1ff",
+                        "on-tertiary-fixed-variant": "#93000b",
+                        "on-primary-container": "#abffbf",
+                        "on-secondary-container": "#684000",
+                        "tertiary-fixed-dim": "#ffb4ab",
+                        "tertiary-fixed": "#ffdad6",
+                        "on-primary": "#ffffff",
+                        "primary-container": "#1b7a43",
+                        "background": "#f9f9ff",
+                        "error": "#ba1a1a",
+                        "surface-container-lowest": "#ffffff",
+                        "surface": "#f9f9ff",
+                        "secondary-container": "#fea619",
+                        "on-surface-variant": "#3f4940",
+                        "on-secondary": "#ffffff",
+                        "surface-container": "#e7eeff",
+                        "outline-variant": "#becabd",
+                        "surface-container-high": "#dee8ff",
+                        "surface-bright": "#f9f9ff",
+                        "on-error": "#ffffff",
+                        "secondary-fixed-dim": "#ffb95f",
+                        "on-surface": "#111c2d",
+                        "inverse-surface": "#263143",
+                        "secondary-fixed": "#ffddb8",
+                        "surface-container-highest": "#d8e3fb"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "sidebar-width": "280px",
+                        "margin-mobile": "16px",
+                        "stack-lg": "24px",
+                        "stack-md": "16px",
+                        "margin-desktop": "32px",
+                        "stack-sm": "8px",
+                        "container-max": "1440px",
+                        "gutter": "24px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "label-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["28px", {"lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "display-lg": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "label-sm": ["11px", {"lineHeight": "14px", "fontWeight": "500"}],
+                        "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; background-color: #f1f3f4; }
+        .tg-bubble-left { background: #ffffff; border-radius: 16px 16px 16px 4px; box-shadow: 0 1px 2px rgba(0,0,0,0.1); }
+        .tg-bubble-right { background: #E2FFD8; border-radius: 16px 16px 4px 16px; box-shadow: 0 1px 2px rgba(0,0,0,0.1); }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; vertical-align: middle; }
+        .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #c1c1c1; border-radius: 10px; }
+    </style>
+</head>
+<body class="bg-surface">
+<!-- Top AppBar -->
+<header class="fixed top-0 left-0 w-full z-50 flex items-center px-4 h-16 bg-surface dark:bg-surface-container-high shadow-sm transition-colors duration-200">
+<div class="flex items-center space-x-3">
+<button class="p-2 hover:bg-surface-variant/50 rounded-full transition-colors">
+<span class="material-symbols-outlined text-primary">arrow_back</span>
+</button>
+<div class="flex flex-col">
+<h1 class="font-headline-md text-headline-md text-on-surface">EkoNazorat Bot</h1>
+<span class="text-xs text-primary font-medium">bot</span>
+</div>
+</div>
+<div class="ml-auto flex items-center">
+<button class="p-2 hover:bg-surface-variant/50 rounded-full transition-colors">
+<span class="material-symbols-outlined text-on-surface-variant">more_vert</span>
+</button>
+</div>
+</header>
+<!-- Main Chat Canvas -->
+<main class="pt-20 pb-24 px-4 max-w-2xl mx-auto space-y-6 flex flex-col min-h-screen">
+<!-- 1. Bot Welcome Message -->
+<div class="flex flex-col items-start space-y-2">
+<div class="tg-bubble-left p-4 max-w-[85%]">
+<p class="font-body-lg text-on-surface">Xush kelibsiz! EkoNazorat botiga xush kelibsiz. Shahrimiz tozaligiga hissa qo'shing.</p>
+</div>
+<div class="flex flex-wrap gap-2 pt-1">
+<button class="bg-white border border-primary text-primary px-4 py-2 rounded-full text-sm font-semibold hover:bg-primary/5 transition-all shadow-sm">📸 Musor haqida xabar berish</button>
+<button class="bg-white border border-primary text-primary px-4 py-2 rounded-full text-sm font-semibold hover:bg-primary/5 transition-all shadow-sm">📋 Mening murojaatlarim</button>
+<button class="bg-white border border-primary text-primary px-4 py-2 rounded-full text-sm font-semibold hover:bg-primary/5 transition-all shadow-sm">⭐ Mening ballarim</button>
+</div>
+</div>
+<!-- 2. User Message: Image -->
+<div class="flex flex-col items-end">
+<div class="tg-bubble-right p-1.5 max-w-[80%] overflow-hidden">
+<img alt="Waste pile report" class="w-full h-auto rounded-xl shadow-sm" src="https://lh3.googleusercontent.com/aida/AP1WRLtbHwgVSkj9D176h0ZQA23LQQq416Nd_BvgBisC_4kGC1tXBr2UJPj6l5MW4SmCtEODcRNZOZBT_XWQiaqDAQjR6R42FpcE1s9ATtBt7fV8IynvX0VbOeqc1ioZ13XNxc2IU--c01a797LO_yM8yf422D74kZtpf2_-tVuaHkqOVqHFxlIQpncaA12cQdoK-iNSD5-NYersB8FnW4AAhX9ydMDU2N9IbgJHNW8cijTvzwYBculS_vFyslI"/>
+<div class="px-2 pt-1 text-right">
+<span class="text-[10px] text-on-surface-variant opacity-70">10:42</span>
+</div>
+</div>
+</div>
+<!-- 3. Bot Reply: Location Request -->
+<div class="flex flex-col items-start space-y-2">
+<div class="tg-bubble-left p-4 max-w-[85%]">
+<p class="font-body-lg text-on-surface">Rasm qabul qilindi ✅ Endi joylashuvni yuboring</p>
+</div>
+<div class="w-full max-w-[85%]">
+<button class="w-full bg-primary text-on-primary font-bold py-3 px-6 rounded-xl flex items-center justify-center space-x-2 shadow-lg hover:brightness-110 active:scale-95 transition-all">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">location_on</span>
+<span>📍 Joylashuvni yuborish</span>
+</button>
+</div>
+</div>
+<!-- 4. User Message: Map -->
+<div class="flex flex-col items-end">
+<div class="tg-bubble-right p-1.5 max-w-[80%] overflow-hidden">
+<img alt="Map location selection" class="w-full h-48 object-cover rounded-xl" src="https://lh3.googleusercontent.com/aida/AP1WRLvgPVGcvL6TAuYkLjmkBge5tzC-svc8kbbo7oIt7gDniAsNXjdesCm54sjOd3gmJiVzYEeJz8UF7jV7pMmrMAoVc2jpjVXBIKXzdL-GEgZ3xNODpfQsKDq7D_RNG75w2j2ytvbodc6n-fP_52ko1uIbEMd_afmnRWHJGhO1IGBnemEiRB3ydt0ZybAxucL47WySopSLPN9n1A6lZYtKJ02oiIplcSihVBJ9DBXfk-33d1rS2zXlaZ4fnw"/>
+<div class="px-2 pt-1 text-right">
+<span class="text-[10px] text-on-surface-variant opacity-70">10:43</span>
+</div>
+</div>
+</div>
+<!-- 5. Bot Reply: Status Card -->
+<div class="flex flex-col items-start">
+<div class="tg-bubble-left p-4 max-w-[85%] border-l-4 border-error">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-headline-md text-primary text-sm">Murojaat #MR-2481</h3>
+<span class="bg-error/10 text-error text-[10px] px-2 py-0.5 rounded-full font-bold uppercase tracking-wider">Ochiq 🔴</span>
+</div>
+<div class="space-y-2 text-sm text-on-surface-variant">
+<p><span class="font-bold text-on-surface">AI tahlili:</span> Maishiy chiqindi aniqlandi.</p>
+<p>Sizga yangiliklar haqida xabar beramiz.</p>
+</div>
+</div>
+</div>
+<!-- 6. Bot Message: Success & Comparison -->
+<div class="flex flex-col items-start space-y-2">
+<div class="tg-bubble-left p-4 max-w-[85%] bg-primary-container/10">
+<p class="font-body-lg text-on-surface">Xushxabar! 🎉 Sizning murojaatingiz tozalandi. +10 ball qo'shildi 🌱</p>
+</div>
+<!-- Comparison Grid -->
+<div class="w-full grid grid-cols-2 gap-2 max-w-[85%]">
+<div class="relative group">
+<div class="w-full aspect-square bg-cover bg-center rounded-xl shadow-sm border-2 border-error" data-alt="A gritty, urban street corner in a light-mode photographic style showing a large, messy pile of black trash bags and discarded cardboard boxes on the sidewalk next to a building. The lighting is bright daylight, and the street is clean besides the pile. The style is realistic documentary photography with a focus on ecological impact." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBwJ_6RVLh91Jg5C74s5HrZ4JIpDo_YcJ_OWnUEwxksHP4FaIrF-9CyT1vbOLLWqYUue5ys5Tr9wnhDS0DZmn4IGV-LtLkh4LGGJSQr7m9i7iX4amhhGq_bV7xgZ80VploNNbtnnjvQMzpS0C3q1TeCFGq9VPsOIIRKRBLAzSSWDzeIGNvuTSLk-pTbCf310huZnYSvtBlxo-HxyCtSCA-1uNWXyUM5MXt4u92_9Ytzi_y8uOxTNgHG')"></div>
+<span class="absolute bottom-2 left-2 bg-error text-white text-[10px] px-2 py-0.5 rounded font-bold uppercase">Oldin</span>
+</div>
+<div class="relative group">
+<div class="w-full aspect-square bg-cover bg-center rounded-xl shadow-sm border-2 border-primary" data-alt="The exact same urban street corner as before, but completely cleared of all trash bags and debris. The sidewalk is pristine, reflecting soft daylight. The brick building and street furniture are visible without any litter. The mood is fresh and professional, showcasing a successful civic cleanup effort in a light-mode aesthetic." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCbDnNpK8X_djAEW6P0q6kftqd1IMHLU04QRS4mc9IyI3GMBTGlW1v-eRJ0S7-S0F-PdH_rAQA6JwP61w5e2A5PKsOGWGPz9Jnus7shqgzI2fS8B3ozkH1xKli4CfUw5H5q5a2BT1giTjWh3_0MOcbCw_wgakdWCJp2eGZNNF4-INTQG1wMbFP_QXKBlLi7ds80_DHTknKeWmYHwtyW2fRZH2Bo3dNGoUHi7PQH-vi03wqc7E1LCPuq')"></div>
+<span class="absolute bottom-2 left-2 bg-primary text-white text-[10px] px-2 py-0.5 rounded font-bold uppercase">Keyin</span>
+</div>
+</div>
+<!-- Inline Action Buttons -->
+<div class="flex gap-2 w-full max-w-[85%]">
+<button class="flex-1 bg-surface-container border border-primary text-primary font-bold py-2 rounded-xl text-xs hover:bg-primary/5 transition-all">✅ Tasdiqlayman</button>
+<button class="flex-1 bg-surface-container border border-error text-error font-bold py-2 rounded-xl text-xs hover:bg-error/5 transition-all">❌ Hali ham turibdi</button>
+</div>
+</div>
+</main>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 py-2 bg-surface-container dark:bg-surface-container-lowest rounded-t-xl shadow-md border-t border-outline-variant/10">
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-xl p-2 transition-all scale-95 active:duration-100" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">add_circle</span>
+<span class="font-label-md text-label-md mt-1">Yangi hisobot</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant p-2 hover:bg-surface-variant transition-all rounded-xl" href="#">
+<span class="material-symbols-outlined">history</span>
+<span class="font-label-md text-label-md mt-1">Mening arizalarim</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant p-2 hover:bg-surface-variant transition-all rounded-xl" href="#">
+<span class="material-symbols-outlined">map</span>
+<span class="font-label-md text-label-md mt-1">Xarita</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant p-2 hover:bg-surface-variant transition-all rounded-xl" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-md text-label-md mt-1">Sozlamalar</span>
+</a>
+</nav>
+<!-- Micro-interaction script -->
+<script>
+        document.querySelectorAll('button').forEach(button => {
+            button.addEventListener('mousedown', () => {
+                button.classList.add('scale-95');
+            });
+            button.addEventListener('mouseup', () => {
+                button.classList.remove('scale-95');
+            });
+            button.addEventListener('mouseleave', () => {
+                button.classList.remove('scale-95');
+            });
+        });
+    </script>
+</body></html>

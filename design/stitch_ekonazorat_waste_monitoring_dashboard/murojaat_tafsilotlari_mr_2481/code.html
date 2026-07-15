@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+
+<html lang="uz"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>EkoNazorat - Hisobot Tafsilotlari</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "tertiary-fixed": "#ffdad6",
+                        "tertiary": "#a9000f",
+                        "primary-fixed": "#9bf6b2",
+                        "on-tertiary-fixed-variant": "#93000b",
+                        "on-surface-variant": "#3f4940",
+                        "surface-container-highest": "#d8e3fb",
+                        "surface-container-lowest": "#ffffff",
+                        "outline": "#6f7a6f",
+                        "on-secondary-fixed": "#2a1700",
+                        "on-primary-fixed-variant": "#005228",
+                        "surface-bright": "#f9f9ff",
+                        "surface-container": "#e7eeff",
+                        "primary-fixed-dim": "#80d998",
+                        "on-tertiary-fixed": "#410002",
+                        "on-tertiary-container": "#ffe7e4",
+                        "surface-container-high": "#dee8ff",
+                        "on-primary-container": "#abffbf",
+                        "on-secondary": "#ffffff",
+                        "tertiary-container": "#d11c20",
+                        "secondary-container": "#fea619",
+                        "surface-container-low": "#f0f3ff",
+                        "on-primary-fixed": "#00210d",
+                        "surface": "#f9f9ff",
+                        "primary": "#006030",
+                        "background": "#f9f9ff",
+                        "error-container": "#ffdad6",
+                        "error": "#ba1a1a",
+                        "inverse-surface": "#263143",
+                        "on-secondary-fixed-variant": "#653e00",
+                        "outline-variant": "#becabd",
+                        "primary-container": "#1b7a43",
+                        "inverse-primary": "#80d998",
+                        "on-background": "#111c2d",
+                        "surface-dim": "#cfdaf2",
+                        "on-tertiary": "#ffffff",
+                        "surface-variant": "#d8e3fb",
+                        "secondary": "#855300",
+                        "on-secondary-container": "#684000",
+                        "inverse-on-surface": "#ecf1ff",
+                        "secondary-fixed-dim": "#ffb95f",
+                        "on-error": "#ffffff",
+                        "tertiary-fixed-dim": "#ffb4ab",
+                        "surface-tint": "#016d38",
+                        "on-surface": "#111c2d",
+                        "secondary-fixed": "#ffddb8"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-mobile": "16px",
+                        "stack-lg": "24px",
+                        "stack-sm": "8px",
+                        "margin-desktop": "32px",
+                        "gutter": "24px",
+                        "stack-md": "16px",
+                        "sidebar-width": "280px",
+                        "container-max": "1440px"
+                    },
+                    "fontFamily": {
+                        "headline-lg-mobile": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "label-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "display-lg": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-lg": ["28px", {"lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "label-sm": ["11px", {"lineHeight": "14px", "fontWeight": "500"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .fill-icon {
+            font-variation-settings: 'FILL' 1;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface">
+<!-- Sidebar Navigation -->
+<aside class="hidden lg:flex flex-col border-r border-outline-variant w-sidebar-width fixed left-0 top-0 bottom-0 z-50 bg-surface-container-low shadow-sm">
+<div class="p-6 flex items-center gap-3">
+<div class="w-10 h-10 bg-primary-container rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary-container fill-icon">shield_with_heart</span>
+</div>
+<div>
+<h1 class="font-headline-md text-headline-md font-extrabold text-primary">EkoNazorat</h1>
+<p class="text-xs text-on-surface-variant">Davlat Ekologiya Qo'mitasi</p>
+</div>
+</div>
+<nav class="flex-1 mt-4">
+<a class="text-on-surface-variant hover:bg-surface-container-high mx-2 my-1 px-4 py-3 flex items-center gap-4 rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-body-md text-body-md">Dashboard</span>
+</a>
+<a class="bg-primary-container text-on-primary-container rounded-lg mx-2 my-1 px-4 py-3 flex items-center gap-4 transition-transform active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined fill-icon">description</span>
+<span class="font-body-md text-body-md">Hisobotlar</span>
+</a>
+<a class="text-on-surface-variant hover:bg-surface-container-high mx-2 my-1 px-4 py-3 flex items-center gap-4 rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined">map</span>
+<span class="font-body-md text-body-md">Xarita</span>
+</a>
+<a class="text-on-surface-variant hover:bg-surface-container-high mx-2 my-1 px-4 py-3 flex items-center gap-4 rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span class="font-body-md text-body-md">Tahlillar</span>
+</a>
+<a class="text-on-surface-variant hover:bg-surface-container-high mx-2 my-1 px-4 py-3 flex items-center gap-4 rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined">archive</span>
+<span class="font-body-md text-body-md">Arxiv</span>
+</a>
+</nav>
+<div class="p-4">
+<button class="w-full bg-primary text-on-primary font-body-lg text-body-lg py-3 rounded-xl shadow-md hover:opacity-90 transition-all flex items-center justify-center gap-2">
+<span class="material-symbols-outlined">add</span>
+                Yangi Hisobot
+            </button>
+</div>
+<div class="border-t border-outline-variant mt-auto">
+<a class="text-on-surface-variant hover:bg-surface-container-high mx-2 my-1 px-4 py-3 flex items-center gap-4 rounded-lg" href="#">
+<span class="material-symbols-outlined">help</span>
+<span class="font-body-md text-body-md">Yordam</span>
+</a>
+<a class="text-on-surface-variant hover:bg-surface-container-high mx-2 my-1 px-4 py-3 flex items-center gap-4 rounded-lg mb-4" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span class="font-body-md text-body-md">Chiqish</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="lg:ml-[280px] min-h-screen">
+<!-- Top Navigation Bar -->
+<header class="flex justify-between items-center w-full px-margin-desktop h-16 sticky top-0 z-40 bg-surface shadow-sm border-b border-outline-variant/30">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined lg:hidden">menu</span>
+<div class="relative">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 material-symbols-outlined text-outline">search</span>
+<input class="bg-surface-container-low border-none rounded-full pl-10 pr-4 py-2 w-64 text-body-md focus:ring-2 focus:ring-primary" placeholder="Qidiruv..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-low text-on-surface-variant">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-low text-on-surface-variant">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<div class="w-10 h-10 rounded-full bg-surface-container-high overflow-hidden border border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="A professional headshot of a government administrator in a clean office setting, featuring soft natural lighting and a high-key professional look. The style is modern corporate, emphasizing authority and digital proficiency with a clean, focused composition." src="https://www.gstatic.com/labs-code/stitch/stitch-placeholder-300x300.svg"/>
+</div>
+</div>
+</header>
+<!-- Page Content / Modal-like Detail View -->
+<div class="max-w-[1200px] mx-auto p-margin-desktop space-y-stack-lg">
+<!-- Modal Header Section -->
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div class="flex items-center gap-stack-md">
+<h2 class="font-headline-lg text-headline-lg text-primary">#MR-2481</h2>
+<span class="px-3 py-1 bg-secondary-container text-on-secondary-container rounded-full font-label-md text-label-md flex items-center gap-1">
+<span class="w-2 h-2 bg-secondary rounded-full"></span>
+                        Biriktirilgan
+                    </span>
+<span class="px-3 py-1 bg-error-container text-on-error-container rounded-full font-label-md text-label-md">
+                        Katta uyum
+                    </span>
+</div>
+<div class="flex items-center gap-3">
+<span class="bg-surface-container-high px-4 py-2 rounded-full font-label-md text-label-md text-on-surface-variant flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">group</span>
+                        7 ta fuqaro shu joydan xabar berdi
+                    </span>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<!-- Left Column: Visuals & AI -->
+<div class="lg:col-span-7 space-y-gutter">
+<!-- Photo Comparison -->
+<div class="bg-white rounded-xl shadow-sm p-4 grid grid-cols-1 md:grid-cols-2 gap-4">
+<div class="space-y-2">
+<span class="font-label-md text-label-md text-outline-variant uppercase tracking-wider">Oldin</span>
+<div class="aspect-square rounded-lg overflow-hidden relative group">
+<img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDtbxWlHCMLcDhkLzbJKF_YPe-FqjqySvv9sQPA9pCTAWARIrumix8HoA6U05k-yyBV6Cu198QozetuFQSJOl9CDMo1wDUIf7CeJ_7zmpR-5WE39XR1DP8SNcp7eSxWi8Vv1hrrMx1S5iwTfzk5YYFNDAe2CylVHuR24jbm_7pC78YB21JjMXk8bti0f-1RhTugxEGfE6N1Ee_2ZYb5l4i1u42jVLrxpkndVCSPrfbeOVI8PyNAlfAd"/>
+<div class="absolute inset-0 bg-black/10 group-hover:bg-transparent transition-all"></div>
+</div>
+</div>
+<div class="space-y-2">
+<span class="font-label-md text-label-md text-outline-variant uppercase tracking-wider">Keyin</span>
+<div class="aspect-square rounded-lg border-2 border-dashed border-outline-variant bg-surface flex flex-col items-center justify-center text-center p-6 space-y-3">
+<span class="material-symbols-outlined text-[48px] text-outline-variant">add_a_photo</span>
+<p class="font-body-md text-body-md text-on-surface-variant">Tozalangandan keyin rasm kutilmoqda</p>
+</div>
+</div>
+</div>
+<!-- AI Verification -->
+<div class="bg-primary/5 border border-primary/20 rounded-xl p-6 flex items-start gap-4">
+<div class="bg-primary-container p-2 rounded-lg text-on-primary-container">
+<span class="material-symbols-outlined fill-icon">auto_awesome</span>
+</div>
+<div class="flex-1">
+<h3 class="font-headline-md text-headline-md text-primary mb-1">AI tahlili</h3>
+<p class="font-body-lg text-body-lg text-on-surface-variant">
+                                Maishiy chiqindi, taxminan <span class="font-semibold text-primary">2m³</span>, tasdiqlandi <span class="text-primary font-bold">✓</span>
+</p>
+</div>
+</div>
+</div>
+<!-- Right Column: Timeline & Context -->
+<div class="lg:col-span-5 space-y-gutter">
+<!-- Timeline Section -->
+<div class="bg-white rounded-xl shadow-sm p-6">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-6">Jarayon tarixi</h3>
+<div class="relative space-y-8 before:absolute before:left-[11px] before:top-2 before:bottom-2 before:w-[2px] before:bg-outline-variant">
+<div class="relative flex items-start gap-4 z-10">
+<div class="w-6 h-6 rounded-full bg-primary flex items-center justify-center ring-4 ring-white">
+<span class="material-symbols-outlined text-[14px] text-on-primary">check</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface">Qabul qilindi</p>
+<p class="text-xs text-on-surface-variant">09:14</p>
+</div>
+</div>
+<div class="relative flex items-start gap-4 z-10">
+<div class="w-6 h-6 rounded-full bg-primary flex items-center justify-center ring-4 ring-white">
+<span class="material-symbols-outlined text-[14px] text-on-primary">check</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface">AI tasdiqladi</p>
+<p class="text-xs text-on-surface-variant">09:15</p>
+</div>
+</div>
+<div class="relative flex items-start gap-4 z-10">
+<div class="w-6 h-6 rounded-full bg-primary flex items-center justify-center ring-4 ring-white">
+<span class="material-symbols-outlined text-[14px] text-on-primary">check</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface">Brigada biriktirildi</p>
+<p class="text-xs text-on-surface-variant">09:40 <span class="bg-surface-container-high px-2 py-0.5 rounded ml-1 text-primary">(50-AB123)</span></p>
+</div>
+</div>
+<div class="relative flex items-start gap-4 z-10">
+<div class="w-6 h-6 rounded-full bg-surface-container-highest border-2 border-outline-variant flex items-center justify-center ring-4 ring-white">
+<span class="w-2 h-2 bg-outline-variant rounded-full animate-pulse"></span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant">Tozalash kutilmoqda</p>
+<p class="text-xs text-outline-variant italic">Jarayonda...</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Map Container -->
+<div class="bg-white rounded-xl shadow-sm overflow-hidden border border-outline-variant/20">
+<div class="p-4 border-b border-outline-variant/10 flex justify-between items-center">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">location_on</span>
+<span class="font-body-md text-body-md font-semibold">Guliston sh., Navoiy ko'chasi 12</span>
+</div>
+</div>
+<div class="aspect-video relative group">
+<img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB0sVIcfnGf-S5QW_DWmbkXxinVBSe_QvpElp7cAY56Ldmw8XSC6AbtrLzo4AAWbQyFG_M0YWM-YBPo4bsMgaTtSbXWT8ktQSwCRLIz6WvoN8xAdsqtAYxtWHcvxHEeMYL3aDBHglb09ydLjnviMqV0iy_BHWBe2xnDq8BeUjSYgb-AjQ8IJCooH-BZ5PKF82x3lcEETAE2Ny-wvA3s8-IoIphiHGUoIm-ag35Sf6THxEs7jBjqv97a"/>
+<div class="absolute inset-0 bg-black/5 pointer-events-none"></div>
+<button class="absolute bottom-4 right-4 bg-white shadow-md rounded-full px-4 py-2 text-primary font-label-md text-label-md flex items-center gap-2 hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-[18px]">open_in_new</span>
+                                Xaritada ochish
+                            </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Bottom Actions Sticky Bar (Conceptually) -->
+<div class="flex flex-col sm:flex-row items-center justify-end gap-stack-md pt-8 border-t border-outline-variant">
+<button class="w-full sm:w-auto px-8 py-3 rounded-xl font-label-md text-label-md text-error hover:bg-error/5 transition-colors">
+                    Rad etish
+                </button>
+<button class="w-full sm:w-auto px-8 py-3 rounded-xl border border-primary text-primary font-label-md text-label-md hover:bg-primary/5 transition-colors">
+                    Hisobotni tahrirlash
+                </button>
+<button class="w-full sm:w-auto px-12 py-3 rounded-xl bg-primary text-on-primary font-label-md text-label-md shadow-lg shadow-primary/20 hover:scale-[1.02] active:scale-[0.98] transition-all">
+                    Brigada yuborish
+                </button>
+</div>
+</div>
+</main>
+<!-- Micro-interaction script for active nav states -->
+<script>
+        // Simple logic for highlighting current context
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', (e) => {
+                // This is a static demo, so we won't navigate
+                // but let's handle the UI shift for visual feedback
+                document.querySelectorAll('nav a').forEach(l => {
+                    l.classList.remove('bg-primary-container', 'text-on-primary-container');
+                    l.classList.add('text-on-surface-variant', 'hover:bg-surface-container-high');
+                    const icon = l.querySelector('.material-symbols-outlined');
+                    if(icon) icon.classList.remove('fill-icon');
+                });
+                link.classList.add('bg-primary-container', 'text-on-primary-container');
+                link.classList.remove('text-on-surface-variant', 'hover:bg-surface-container-high');
+                const activeIcon = link.querySelector('.material-symbols-outlined');
+                if(activeIcon) activeIcon.classList.add('fill-icon');
+            });
+        });
+    </script>
+</body></html>

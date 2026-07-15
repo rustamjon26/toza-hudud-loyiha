@@ -1,0 +1,172 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  ADMIN
+  DISPATCHER
+  MAHALLA_CHAIR
+  VIEWER
+}
+
+enum ReportStatus {
+  OPEN
+  ASSIGNED
+  IN_PROGRESS
+  RESOLVED
+  REJECTED
+  REOPENED
+  ARCHIVED
+}
+
+enum Severity {
+  SMALL
+  MEDIUM
+  LARGE
+}
+
+enum WasteType {
+  HOUSEHOLD
+  CONSTRUCTION
+  GREEN
+  OTHER
+}
+
+model User {
+  id           String    @id @default(cuid())
+  name         String
+  phone        String    @unique
+  passwordHash String
+  role         Role
+  districtId   String?
+  district     District? @relation(fields: [districtId], references: [id])
+  mahallaId    String?
+  mahalla      Mahalla?  @relation(fields: [mahallaId], references: [id])
+  telegramChatId String?
+  createdAt    DateTime  @default(now())
+}
+
+model District {
+  id       String    @id @default(cuid())
+  name     String
+  region   String
+  users    User[]
+  mahallas Mahalla[]
+  vehicles Vehicle[]
+}
+
+model Mahalla {
+  id         String   @id @default(cuid())
+  name       String
+  districtId String
+  district   District @relation(fields: [districtId], references: [id])
+  geojson    Json
+  score      Float    @default(100)
+  population Int?
+  users      User[]
+  reports    Report[]
+}
+
+model Citizen {
+  id             String   @id @default(cuid())
+  telegramChatId String   @unique
+  name           String?
+  phone          String?
+  points         Int      @default(0)
+  reports        Report[]
+}
+
+model Vehicle {
+  id              String             @id @default(cuid())
+  plateNumber     String             @unique
+  driverName      String
+  traccarDeviceId Int                @unique
+  fuelNormPer100  Float              @default(30)
+  districtId      String
+  district        District           @relation(fields: [districtId], references: [id])
+  telegramChatId  String?
+  positions       Position[]
+  resolvedReports Report[]
+  dailyStats      VehicleDailyStat[]
+}
+
+model Position {
+  id         BigInt   @id @default(autoincrement())
+  vehicleId  String
+  vehicle    Vehicle  @relation(fields: [vehicleId], references: [id])
+  lat        Float
+  lng        Float
+  speed      Float
+  recordedAt DateTime
+
+  @@index([vehicleId, recordedAt])
+}
+
+model VehicleDailyStat {
+  id             String   @id @default(cuid())
+  vehicleId      String
+  vehicle        Vehicle  @relation(fields: [vehicleId], references: [id])
+  date           DateTime @db.Date
+  distanceKm     Float
+  stops          Int
+  activeHours    Float
+  fuelCalculated Float
+  fuelReported   Float?
+
+  @@unique([vehicleId, date])
+}
+
+model Report {
+  id                 String       @id @default(cuid())
+  publicId           String       @unique
+  lat                Float
+  lng                Float
+  address            String?
+  photoBefore        String
+  photoAfter         String?
+  severity           Severity?
+  wasteType          WasteType?
+  aiConfidence       Float?
+  aiVerifiedBefore   Boolean      @default(false)
+  aiVerifiedAfter    Boolean      @default(false)
+  status             ReportStatus @default(OPEN)
+  duplicateOfId      String?
+  duplicateOf        Report?      @relation("Dups", fields: [duplicateOfId], references: [id])
+  duplicates         Report[]     @relation("Dups")
+  duplicateCount     Int          @default(1)
+  mahallaId          String?
+  mahalla            Mahalla?     @relation(fields: [mahallaId], references: [id])
+  citizenId          String
+  citizen            Citizen      @relation(fields: [citizenId], references: [id])
+  assignedVehicleId  String?
+  assignedVehicle    Vehicle?     @relation(fields: [assignedVehicleId], references: [id])
+  events             ReportEvent[]
+  createdAt          DateTime     @default(now())
+  resolvedAt         DateTime?
+
+  @@index([status, createdAt])
+}
+
+model ReportEvent {
+  id        String   @id @default(cuid())
+  reportId  String
+  report    Report   @relation(fields: [reportId], references: [id])
+  type      String
+  meta      Json?
+  createdAt DateTime @default(now())
+}
+
+model ReportTemplate {
+  id          String   @id @default(cuid())
+  name        String
+  config      Json
+  schedule    String?
+  recipients  Json?
+  createdById String
+  createdAt   DateTime @default(now())
+}

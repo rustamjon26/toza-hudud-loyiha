@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+
+<html lang="uz"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>EkoNazorat - Sozlamalar</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "primary-fixed": "#9bf6b2",
+                    "on-error-container": "#93000a",
+                    "surface-container-high": "#dee8ff",
+                    "surface": "#f9f9ff",
+                    "on-tertiary": "#ffffff",
+                    "on-primary-container": "#abffbf",
+                    "secondary-fixed": "#ffddb8",
+                    "surface-container": "#e7eeff",
+                    "tertiary": "#a9000f",
+                    "primary-fixed-dim": "#80d998",
+                    "tertiary-fixed-dim": "#ffb4ab",
+                    "on-error": "#ffffff",
+                    "outline-variant": "#becabd",
+                    "outline": "#6f7a6f",
+                    "error": "#ba1a1a",
+                    "inverse-surface": "#263143",
+                    "surface-container-highest": "#d8e3fb",
+                    "on-primary-fixed": "#00210d",
+                    "tertiary-fixed": "#ffdad6",
+                    "on-primary": "#ffffff",
+                    "tertiary-container": "#d11c20",
+                    "surface-dim": "#cfdaf2",
+                    "surface-container-lowest": "#ffffff",
+                    "secondary-fixed-dim": "#ffb95f",
+                    "secondary": "#855300",
+                    "on-secondary-fixed": "#2a1700",
+                    "on-surface-variant": "#3f4940",
+                    "secondary-container": "#fea619",
+                    "background": "#f9f9ff",
+                    "surface-container-low": "#f0f3ff",
+                    "error-container": "#ffdad6",
+                    "inverse-on-surface": "#ecf1ff",
+                    "on-tertiary-container": "#ffe7e4",
+                    "on-surface": "#111c2d",
+                    "on-secondary": "#ffffff",
+                    "on-secondary-fixed-variant": "#653e00",
+                    "on-background": "#111c2d",
+                    "on-tertiary-fixed": "#410002",
+                    "surface-bright": "#f9f9ff",
+                    "primary-container": "#1b7a43",
+                    "surface-variant": "#d8e3fb",
+                    "surface-tint": "#016d38",
+                    "on-tertiary-fixed-variant": "#93000b",
+                    "on-primary-fixed-variant": "#005228",
+                    "primary": "#006030",
+                    "on-secondary-container": "#684000",
+                    "inverse-primary": "#80d998"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "stack-md": "16px",
+                    "stack-sm": "8px",
+                    "margin-desktop": "32px",
+                    "margin-mobile": "16px",
+                    "gutter": "24px",
+                    "container-max": "1440px",
+                    "stack-lg": "24px",
+                    "sidebar-width": "280px"
+            },
+            "fontFamily": {
+                    "label-sm": ["Inter"],
+                    "headline-lg-mobile": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "display-lg": ["Inter"],
+                    "body-md": ["Inter"],
+                    "label-md": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "body-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "label-sm": ["11px", {"lineHeight": "14px", "fontWeight": "500"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "display-lg": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "headline-lg": ["28px", {"lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #becabd; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #6f7a6f; }
+        .transition-cubic { transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); }
+    </style>
+</head>
+<body class="bg-background font-body-md text-on-background overflow-hidden h-screen flex">
+<!-- SideNavBar (Authority: JSON) -->
+<aside class="fixed left-0 top-0 h-screen w-sidebar-width flex flex-col py-stack-lg px-stack-md border-r border-outline-variant bg-surface shadow-sm z-50">
+<div class="flex items-center gap-3 mb-10 px-4">
+<div class="w-10 h-10 rounded-lg bg-primary flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">eco</span>
+</div>
+<div>
+<h1 class="text-headline-md font-headline-md font-bold text-primary">EkoNazorat</h1>
+<p class="text-label-sm text-outline">O'zbekiston Ekologiya</p>
+</div>
+</div>
+<nav class="flex-1 space-y-2">
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-primary transition-colors hover:bg-surface-container-high rounded-lg group" href="#">
+<span class="material-symbols-outlined" data-icon="map">map</span>
+<span class="font-label-md">Xarita</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-primary transition-colors hover:bg-surface-container-high rounded-lg group" href="#">
+<span class="material-symbols-outlined" data-icon="forum">forum</span>
+<span class="font-label-md">Murojaatlar</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-primary transition-colors hover:bg-surface-container-high rounded-lg group" href="#">
+<span class="material-symbols-outlined" data-icon="local_shipping">local_shipping</span>
+<span class="font-label-md">Transport</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-primary transition-colors hover:bg-surface-container-high rounded-lg group" href="#">
+<span class="material-symbols-outlined" data-icon="location_city">location_city</span>
+<span class="font-label-md">Mahallalar</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-primary transition-colors hover:bg-surface-container-high rounded-lg group" href="#">
+<span class="material-symbols-outlined" data-icon="assessment">assessment</span>
+<span class="font-label-md">Hisobotlar</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 bg-primary-container text-on-primary-container rounded-lg font-bold" href="#">
+<span class="material-symbols-outlined" data-icon="settings" style="font-variation-settings: 'FILL' 1;">settings</span>
+<span class="font-label-md">Sozlamalar</span>
+</a>
+</nav>
+<div class="mt-auto px-4">
+<button class="w-full py-3 px-4 bg-primary text-on-primary rounded-xl font-bold flex items-center justify-center gap-2 active:scale-95 transition-all">
+<span class="material-symbols-outlined">add</span>
+<span>Yangi hisobot</span>
+</button>
+</div>
+</aside>
+<div class="flex-1 ml-sidebar-width h-screen flex flex-col overflow-hidden">
+<!-- TopNavBar (Authority: JSON) -->
+<header class="h-16 flex justify-between items-center px-margin-desktop bg-surface border-b border-outline-variant z-40">
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-2 text-outline">
+<span class="font-label-md text-primary font-bold border-b-2 border-primary pb-1">Toshkent shahar</span>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+<span class="font-label-md text-on-surface-variant">Yunusobod tumani</span>
+</div>
+<div class="relative group hidden lg:block">
+<input class="bg-surface-container-low border-none rounded-full px-10 py-1.5 w-64 focus:ring-2 focus:ring-primary text-body-md transition-all" placeholder="Qidiruv..." type="text"/>
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">search</span>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 rounded-full hover:bg-surface-container-low transition-all relative">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<button class="p-2 rounded-full hover:bg-surface-container-low transition-all">
+<span class="material-symbols-outlined" data-icon="help_outline">help_outline</span>
+</button>
+<div class="h-8 w-[1px] bg-outline-variant mx-2"></div>
+<div class="flex items-center gap-3">
+<div class="text-right">
+<p class="text-body-md font-bold">A. Toshpo'latov</p>
+<p class="text-label-sm text-outline">Administrator</p>
+</div>
+<img class="w-10 h-10 rounded-full border-2 border-primary-fixed object-cover" data-alt="A professional high-quality portrait of a male government official in his 40s wearing a crisp white shirt, clean lighting, blurred modern office background, highly professional and trustworthy aesthetic for EkoNazorat platform admin profile." src="https://www.gstatic.com/labs-code/stitch/stitch-placeholder-300x300.svg"/>
+</div>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="flex-1 overflow-hidden p-stack-lg">
+<div class="max-w-container-max mx-auto h-full flex flex-col gap-6">
+<div class="flex items-end justify-between">
+<div>
+<h2 class="text-display-lg font-display-lg text-primary">Sozlamalar</h2>
+<p class="text-body-lg text-on-surface-variant">Tizim parametrlarini va shaxsiy ma'lumotlarni boshqarish</p>
+</div>
+</div>
+<div class="flex-1 bg-surface-container-lowest rounded-xl shadow-sm border border-outline-variant flex overflow-hidden">
+<!-- Left Vertical Tab Navigation (Inner) -->
+<div class="w-72 border-r border-outline-variant bg-surface-container-low py-6 px-4 space-y-1 overflow-y-auto">
+<button class="nav-tab w-full flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-all" data-tab="profil" onclick="switchTab('profil')">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-md">Profil</span>
+</button>
+<button class="nav-tab w-full flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-all" data-tab="foydalanuvchilar" onclick="switchTab('foydalanuvchilar')">
+<span class="material-symbols-outlined">group</span>
+<span class="font-label-md">Foydalanuvchilar</span>
+</button>
+<button class="nav-tab w-full flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-all" data-tab="hududlar" onclick="switchTab('hududlar')">
+<span class="material-symbols-outlined">map</span>
+<span class="font-label-md">Hududlar</span>
+</button>
+<button class="nav-tab w-full flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-all" data-tab="transport" onclick="switchTab('transport')">
+<span class="material-symbols-outlined">local_shipping</span>
+<span class="font-label-md">Transport</span>
+</button>
+<button class="nav-tab active w-full flex items-center gap-3 px-4 py-3 rounded-lg bg-white shadow-sm text-primary font-bold transition-all" data-tab="bildirishnomalar" onclick="switchTab('bildirishnomalar')">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">notifications_active</span>
+<span class="font-label-md">Bildirishnomalar</span>
+</button>
+<button class="nav-tab w-full flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-all" data-tab="integratsiyalar" onclick="switchTab('integratsiyalar')">
+<span class="material-symbols-outlined">hub</span>
+<span class="font-label-md">Integratsiyalar</span>
+</button>
+</div>
+<!-- Right Content Area -->
+<div class="flex-1 p-stack-lg overflow-y-auto" id="tab-content">
+<!-- Bildirishnomalar View (Active by default) -->
+<div class="tab-pane animate-in fade-in slide-in-from-right-4 duration-300" id="content-bildirishnomalar">
+<div class="flex justify-between items-center mb-8">
+<div>
+<h3 class="text-headline-lg font-headline-lg text-on-surface">Bildirishnomalar sozlamalari</h3>
+<p class="text-body-md text-on-surface-variant">Telegram bot orqali avtomatik ogohlantirishlarni sozlash</p>
+</div>
+<div class="bg-primary-container/10 p-4 rounded-xl flex items-center gap-3 border border-primary-container/20">
+<div class="w-10 h-10 bg-primary-container text-on-primary-container rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined">send</span>
+</div>
+<div>
+<p class="text-label-md font-bold text-primary">Telegram Bog'langan</p>
+<p class="text-label-sm text-outline">@EkoNazorat_Monitor_Bot</p>
+</div>
+</div>
+</div>
+<div class="space-y-4">
+<!-- Notification Switch Card -->
+<div class="p-6 bg-white border border-outline-variant rounded-xl flex items-center justify-between group hover:border-primary transition-all">
+<div class="flex items-center gap-4">
+<div class="p-3 rounded-lg bg-surface-container text-primary">
+<span class="material-symbols-outlined">fiber_new</span>
+</div>
+<div>
+<p class="text-body-lg font-bold">Yangi murojaat</p>
+<p class="text-body-md text-outline">Tizimga yangi xabar kelishi bilan darhol ogohlantirish</p>
+</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-outline-variant peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+<div class="p-6 bg-white border border-outline-variant rounded-xl flex items-center justify-between group hover:border-primary transition-all">
+<div class="flex items-center gap-4">
+<div class="p-3 rounded-lg bg-surface-container text-primary">
+<span class="material-symbols-outlined">timer_off</span>
+</div>
+<div>
+<p class="text-body-lg font-bold">48 soat ochiq qolgan murojaat</p>
+<p class="text-body-md text-outline">Muddati o'tayotgan muhim vazifalar bo'yicha eslatma</p>
+</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-outline-variant peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+<div class="p-6 bg-white border border-outline-variant rounded-xl flex items-center justify-between group hover:border-primary transition-all">
+<div class="flex items-center gap-4">
+<div class="p-3 rounded-lg bg-surface-container text-primary">
+<span class="material-symbols-outlined">gas_meter</span>
+</div>
+<div>
+<p class="text-body-lg font-bold">Yoqilg'i chetlashishi &gt;10%</p>
+<p class="text-body-md text-outline">Anomal yoqilg'i sarfi aniqlanganda dispetcherni xabardor qilish</p>
+</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-outline-variant peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+<div class="p-6 bg-white border border-outline-variant rounded-xl flex items-center justify-between group hover:border-primary transition-all">
+<div class="flex items-center gap-4">
+<div class="p-3 rounded-lg bg-surface-container text-primary">
+<span class="material-symbols-outlined">event_note</span>
+</div>
+<div>
+<p class="text-body-lg font-bold">Haftalik hisobot (dushanba 09:00)</p>
+<p class="text-body-md text-outline">O'tgan hafta natijalari bo'yicha qisqacha ma'lumot</p>
+</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-outline-variant peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+</div>
+<div class="mt-10 p-6 bg-surface-container-low rounded-xl">
+<h4 class="text-label-md font-bold text-outline uppercase mb-4 tracking-wider">Xabarlarni oluvchi foydalanuvchilar</h4>
+<div class="flex flex-wrap gap-2">
+<div class="flex items-center gap-2 px-3 py-1.5 bg-white border border-primary-container/30 rounded-full text-body-md text-primary font-medium">
+<span>A. Toshpo'latov</span>
+<span class="material-symbols-outlined text-[16px] cursor-pointer hover:text-error">close</span>
+</div>
+<div class="flex items-center gap-2 px-3 py-1.5 bg-white border border-primary-container/30 rounded-full text-body-md text-primary font-medium">
+<span>B. Jalolov</span>
+<span class="material-symbols-outlined text-[16px] cursor-pointer hover:text-error">close</span>
+</div>
+<div class="flex items-center gap-2 px-3 py-1.5 bg-white border border-primary-container/30 rounded-full text-body-md text-primary font-medium">
+<span>X. Qodirov</span>
+<span class="material-symbols-outlined text-[16px] cursor-pointer hover:text-error">close</span>
+</div>
+<button class="flex items-center gap-1 px-3 py-1.5 bg-primary text-white rounded-full text-label-md font-bold hover:bg-primary/90 transition-all">
+<span class="material-symbols-outlined text-[16px]">add</span>
+<span>Qo'shish</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Profil Section (Hidden Initially) -->
+<div class="tab-pane hidden animate-in fade-in slide-in-from-right-4 duration-300" id="content-profil">
+<h3 class="text-headline-lg font-headline-lg mb-6">Mening profilim</h3>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<div class="col-span-1 flex flex-col items-center gap-4">
+<div class="relative group">
+<img class="w-40 h-40 rounded-full object-cover ring-4 ring-primary/10" data-alt="Close up high definition photography of a professional male corporate administrator in formal attire, sharp focus, vibrant natural lighting, eco-friendly modern office vibe, 8k resolution, for profile settings avatar section." src="https://www.gstatic.com/labs-code/stitch/stitch-placeholder-300x300.svg"/>
+<label class="absolute inset-0 flex items-center justify-center bg-black/40 text-white rounded-full opacity-0 group-hover:opacity-100 cursor-pointer transition-all">
+<span class="material-symbols-outlined">photo_camera</span>
+<input class="hidden" type="file"/>
+</label>
+</div>
+<div class="text-center">
+<h4 class="text-headline-md font-bold">Asror Toshpo'latov</h4>
+<span class="px-3 py-1 bg-primary-container/20 text-primary rounded-full text-label-sm font-bold">Tuman administratori</span>
+</div>
+</div>
+<div class="col-span-2 space-y-6">
+<div class="grid grid-cols-2 gap-4">
+<div class="space-y-2">
+<label class="text-label-md font-bold text-outline">F.I.SH</label>
+<input class="w-full bg-surface-container-low border-none rounded-xl px-4 py-3 focus:ring-2 focus:ring-primary" type="text" value="Asror Toshpo'latov"/>
+</div>
+<div class="space-y-2">
+<label class="text-label-md font-bold text-outline">Telefon raqami</label>
+<input class="w-full bg-surface-container-low border-none rounded-xl px-4 py-3 focus:ring-2 focus:ring-primary" type="text" value="+998 90 123 45 67"/>
+</div>
+</div>
+<div class="border-t border-outline-variant pt-6 mt-6">
+<h4 class="text-body-lg font-bold mb-4">Parolni o'zgartirish</h4>
+<div class="space-y-4">
+<input class="w-full bg-surface-container-low border-none rounded-xl px-4 py-3 focus:ring-2 focus:ring-primary" placeholder="Joriy parol" type="password"/>
+<input class="w-full bg-surface-container-low border-none rounded-xl px-4 py-3 focus:ring-2 focus:ring-primary" placeholder="Yangi parol" type="password"/>
+<button class="px-6 py-3 bg-primary text-on-primary rounded-xl font-bold">Saqlash</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Other tabs placeholder content for interactive demo -->
+<div class="tab-pane hidden animate-in fade-in slide-in-from-right-4 duration-300" id="content-foydalanuvchilar">
+<div class="flex justify-between items-center mb-6">
+<h3 class="text-headline-lg font-headline-lg">Jamoa a'zolari</h3>
+<button class="flex items-center gap-2 px-4 py-2 bg-primary text-white rounded-xl font-bold">
+<span class="material-symbols-outlined">person_add</span>
+                                    + Foydalanuvchi qo'shish
+                                </button>
+</div>
+<table class="w-full border-collapse">
+<thead class="bg-surface-container-low border-b border-outline-variant">
+<tr>
+<th class="text-left py-4 px-4 text-label-md font-bold text-outline">Ism-familiya</th>
+<th class="text-left py-4 px-4 text-label-md font-bold text-outline">Roli</th>
+<th class="text-center py-4 px-4 text-label-md font-bold text-outline">Holat</th>
+<th class="text-right py-4 px-4 text-label-md font-bold text-outline">Amallar</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<tr>
+<td class="py-4 px-4 font-medium">Behzod Jalolov</td>
+<td class="py-4 px-4">
+<select class="bg-transparent border-none focus:ring-0 text-body-md">
+<option>Administrator</option>
+<option selected="">Dispetcher</option>
+<option>Mahalla raisi</option>
+<option>Kuzatuvchi</option>
+</select>
+</td>
+<td class="py-4 px-4 text-center">
+<span class="px-2 py-1 bg-green-100 text-green-700 rounded text-label-sm font-bold">FAOL</span>
+</td>
+<td class="py-4 px-4 text-right">
+<button class="text-outline hover:text-error"><span class="material-symbols-outlined">delete</span></button>
+</td>
+</tr>
+<tr class="bg-surface-container-low/30">
+<td class="py-4 px-4 text-outline italic">Jasur Raximov (Kutilmoqda)</td>
+<td class="py-4 px-4 text-outline italic">Kuzatuvchi</td>
+<td class="py-4 px-4 text-center">
+<span class="px-2 py-1 bg-amber-100 text-amber-700 rounded text-label-sm font-bold">TAKTAK ETILGAN</span>
+</td>
+<td class="py-4 px-4 text-right">
+<button class="text-primary hover:underline text-label-md font-bold">Qaytadan yuborish</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Integratsiyalar Section -->
+<div class="tab-pane hidden animate-in fade-in slide-in-from-right-4 duration-300" id="content-integratsiyalar">
+<h3 class="text-headline-lg font-headline-lg mb-8">Tashqi tizimlar va Integratsiyalar</h3>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+<div class="p-6 bg-white border border-outline-variant rounded-xl shadow-sm">
+<div class="flex justify-between items-start mb-4">
+<div class="p-3 bg-[#229ED9]/10 rounded-lg text-[#229ED9]">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">send</span>
+</div>
+<span class="px-2 py-1 bg-green-100 text-green-700 rounded text-label-sm font-bold uppercase">Connected</span>
+</div>
+<h4 class="text-body-lg font-bold">Telegram Bot API</h4>
+<p class="text-body-md text-outline mb-6">Murojaatlarni qabul qilish va ogohlantirishlar uchun.</p>
+<button class="w-full py-2 border border-outline-variant rounded-lg text-label-md font-bold hover:bg-surface-container-low">Sozlash</button>
+</div>
+<div class="p-6 bg-white border border-outline-variant rounded-xl shadow-sm">
+<div class="flex justify-between items-start mb-4">
+<div class="p-3 bg-primary/10 rounded-lg text-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">location_on</span>
+</div>
+<span class="px-2 py-1 bg-green-100 text-green-700 rounded text-label-sm font-bold uppercase">Active</span>
+</div>
+<h4 class="text-body-lg font-bold">Traccar Server</h4>
+<p class="text-body-md text-outline mb-2">gps.ekonazorat.uz</p>
+<p class="text-body-md text-outline mb-6">Transport vositalarini onlayn kuzatish tizimi.</p>
+<button class="w-full py-2 border border-outline-variant rounded-lg text-label-md font-bold hover:bg-surface-container-low">Serverni tekshirish</button>
+</div>
+<div class="p-6 bg-white border border-outline-variant rounded-xl shadow-sm border-2 border-primary-fixed">
+<div class="flex justify-between items-start mb-4">
+<div class="p-3 bg-secondary-container/10 rounded-lg text-secondary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">psychology</span>
+</div>
+<span class="px-2 py-1 bg-primary-container text-white rounded text-label-sm font-bold uppercase">AI ON</span>
+</div>
+<h4 class="text-body-lg font-bold">AI Verifikatsiya</h4>
+<div class="mt-4 space-y-4">
+<div class="space-y-1">
+<label class="text-label-sm font-bold text-outline">Model</label>
+<select class="w-full bg-surface-container-low border-none rounded-lg text-body-sm">
+<option>WasteDetect-v3.2-Pro</option>
+<option>WasteDetect-v2.1-Basic</option>
+</select>
+</div>
+<div class="space-y-1">
+<label class="text-label-sm font-bold text-outline">Confidence: 85%</label>
+<input class="w-full accent-primary" type="range"/>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+<!-- Floating Action Button (Optional Contextual Support) -->
+<button class="fixed bottom-8 right-8 w-14 h-14 bg-primary text-on-primary rounded-full shadow-lg flex items-center justify-center hover:scale-110 active:scale-95 transition-all z-50 md:hidden">
+<span class="material-symbols-outlined">save</span>
+</button>
+<script>
+        function switchTab(tabId) {
+            // Update Tab UI
+            document.querySelectorAll('.nav-tab').forEach(tab => {
+                tab.classList.remove('active', 'bg-white', 'shadow-sm', 'text-primary', 'font-bold');
+                tab.classList.add('text-on-surface-variant');
+                const icon = tab.querySelector('.material-symbols-outlined');
+                if(icon) icon.style.fontVariationSettings = "'FILL' 0";
+            });
+
+            const activeTab = document.querySelector(`.nav-tab[data-tab="${tabId}"]`);
+            activeTab.classList.add('active', 'bg-white', 'shadow-sm', 'text-primary', 'font-bold');
+            activeTab.classList.remove('text-on-surface-variant');
+            const activeIcon = activeTab.querySelector('.material-symbols-outlined');
+            if(activeIcon) activeIcon.style.fontVariationSettings = "'FILL' 1";
+
+            // Update Content Visibility
+            document.querySelectorAll('.tab-pane').forEach(pane => pane.classList.add('hidden'));
+            const targetPane = document.getElementById(`content-${tabId}`);
+            if(targetPane) {
+                targetPane.classList.remove('hidden');
+            } else {
+                // Generic fallback for unimplemented tabs in demo
+                document.getElementById('tab-content').innerHTML = `
+                    <div class="h-full flex flex-col items-center justify-center text-outline animate-in fade-in zoom-in-95">
+                        <span class="material-symbols-outlined text-[64px] mb-4">construction</span>
+                        <h3 class="text-headline-md font-bold">${tabId.charAt(0).toUpperCase() + tabId.slice(1)} bo'limi ishlab chiqilmoqda</h3>
+                        <button onclick="location.reload()" class="mt-4 text-primary font-bold hover:underline">Orqaga qaytish</button>
+                    </div>
+                `;
+            }
+        }
+
+        // Initialize tooltips or interaction listeners
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log('EkoNazorat Settings UI Initialized');
+        });
+    </script>
+</body></html>
